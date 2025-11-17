@@ -1,0 +1,18 @@
+@use "@/sass/style/glass.sass" as glass
+    
+@mixin dark_theme
+    @include glass.glass_dark()
+    background-image: url("@/bgimage/dark/darkimg2.jpg")
+
+@mixin light_theme
+    background-image: url("@/bgimage/light/lightimg4.jpg")
+
+// 文本颜色 mixin
+@mixin text()
+    color: var(--el-text-color-primary)
+
+@mixin text_secondary()
+    color: var(--el-text-color-secondary)
+
+@mixin text_placeholder()
+    color: var(--el-text-color-placeholder)

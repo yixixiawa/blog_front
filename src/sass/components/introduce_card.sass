@@ -1,0 +1,220 @@
+@use "../style/glass" as glass
+@use "../style/theme" as theme
+
+.introduce-card
+    @include glass.glass_card()
+    overflow: hidden
+    max-width: 350px
+    margin: 0 auto
+
+    // 头部样式
+    :deep(.el-card__header)
+        @include glass.glass_enhanced()
+        padding: 24px
+        text-align: center
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2)
+        background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1))
+
+        .introduce_header
+            display: flex
+            flex-direction: column
+            align-items: center
+            gap: 12px
+
+            .avatar-wrapper
+                position: relative
+                margin-bottom: 8px
+
+                .avatar
+                    width: 90px
+                    height: 90px
+                    border-radius: 50%
+                    border: 4px solid rgba(255, 255, 255, 0.3)
+                    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15)
+                    transition: all 0.3s ease
+                    object-fit: cover
+
+                    &:hover
+                        transform: scale(1.05) rotate(5deg)
+                        box-shadow: 0 12px 32px rgba(0, 0, 0, 0.2)
+
+                .status-badge
+                    position: absolute
+                    bottom: 5px
+                    right: 5px
+                    width: 16px
+                    height: 16px
+                    background: #52c41a
+                    border: 3px solid white
+                    border-radius: 50%
+                    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2)
+
+            .user-info
+                .username
+                    @include theme.text()
+                    font-size: 20px
+                    font-weight: 600
+                    margin: 0 0 4px 0
+
+                .user-title
+                    @include theme.text_secondary()
+                    font-size: 13px
+                    opacity: 0.8
+                    margin: 0
+
+    // 主体内容
+    :deep(.el-card__body)
+        padding: 0
+
+        .introduce_body
+            display: flex
+            justify-content: space-around
+            align-items: center
+            padding: 20px 16px
+            background: rgba(255, 255, 255, 0.05)
+
+            .stat-item
+                display: flex
+                flex-direction: column
+                align-items: center
+                gap: 6px
+                flex: 1
+                position: relative
+
+                &:not(:last-child)::after
+                    content: ''
+                    position: absolute
+                    right: 0
+                    top: 50%
+                    transform: translateY(-50%)
+                    width: 1px
+                    height: 30px
+                    background: linear-gradient(180deg, transparent, rgba(255, 255, 255, 0.2), transparent)
+
+                .stat-icon
+                    font-size: 20px
+                    color: var(--el-color-primary)
+                    opacity: 0.8
+
+                .stat-value
+                    @include theme.text()
+                    font-size: 22px
+                    font-weight: 700
+                    color: var(--el-color-primary)
+
+                .stat-label
+                    @include theme.text_secondary()
+                    font-size: 12px
+                    opacity: 0.7
+
+        .user-details
+            padding: 16px
+
+            .detail-item
+                display: flex
+                align-items: center
+                gap: 10px
+                padding: 10px 12px
+                margin-bottom: 8px
+                border-radius: 8px
+                background: rgba(255, 255, 255, 0.05)
+                transition: all 0.3s ease
+
+                &:hover
+                    background: rgba(255, 255, 255, 0.1)
+                    transform: translateX(4px)
+
+                .detail-icon
+                    font-size: 16px
+                    color: var(--el-color-primary)
+
+                .detail-text
+                    @include theme.text()
+                    font-size: 14px
+                    flex: 1
+
+                    .detail-label
+                        font-weight: 500
+                        margin-right: 8px
+
+    // 底部社交媒体
+    :deep(.el-card__footer)
+        @include glass.glass_light()
+        padding: 16px
+        text-align: center
+        border-top: 1px solid rgba(255, 255, 255, 0.1)
+
+        .social-section
+            .social-title
+                @include theme.text_secondary()
+                font-size: 13px
+                margin-bottom: 12px
+                font-weight: 500
+
+            .social-links
+                display: flex
+                justify-content: center
+                gap: 12px
+
+                .social-link
+                    width: 40px
+                    height: 40px
+                    display: flex
+                    align-items: center
+                    justify-content: center
+                    border-radius: 50%
+                    background: rgba(255, 255, 255, 0.08)
+                    border: 1px solid rgba(255, 255, 255, 0.15)
+                    cursor: pointer
+                    transition: all 0.3s ease
+                    text-decoration: none
+
+                    &:hover
+                        background: rgba(255, 255, 255, 0.15)
+                        transform: translateY(-3px)
+                        box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15)
+
+                    &.github:hover
+                        background: #333
+                        border-color: #333
+
+                    &.email:hover
+                        background: #ea4335
+                        border-color: #ea4335
+
+                    &.wechat:hover
+                        background: #07c160
+                        border-color: #07c160
+
+                    &.qq:hover
+                        background: #12b7f5
+                        border-color: #12b7f5
+
+                    .el-icon
+                        font-size: 18px
+                        color: white
+
+// 响应式设计
+@media (max-width: 768px)
+    .introduce-card
+        max-width: 100%
+
+        :deep(.el-card__header)
+            padding: 20px
+
+            .introduce_header
+                .avatar-wrapper
+                    .avatar
+                        width: 70px
+                        height: 70px
+
+        :deep(.el-card__body)
+            .introduce_body
+                padding: 16px 12px
+
+                .stat-item
+                    .stat-value
+                        font-size: 18px
+
+                    .stat-label
+                        font-size: 11px

@@ -1,0 +1,41 @@
+// 基础玻璃态效果
+@mixin glass_basic()
+    background: rgba(255, 255, 255, 0.1)
+    backdrop-filter: blur(10px)
+    -webkit-backdrop-filter: blur(10px)
+    border: 1px solid rgba(255, 255, 255, 0.2)
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1)
+
+// 增强玻璃态效果（更模糊、更透明）
+@mixin glass_enhanced()
+    background: rgba(255, 255, 255, 0.15)
+    backdrop-filter: blur(20px)
+    -webkit-backdrop-filter: blur(20px)
+    border: 1px solid rgba(255, 255, 255, 0.3)
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15)
+
+// 深色玻璃态效果
+@mixin glass_dark()
+    background: rgba(0, 0, 0, 0.2)
+    backdrop-filter: blur(15px)
+    -webkit-backdrop-filter: blur(15px)
+    border: 1px solid rgba(255, 255, 255, 0.1)
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3)
+
+// 卡片玻璃态效果
+@mixin glass_card()
+    @include glass_basic()
+    border-radius: 12px
+    transition: all 0.3s ease
+
+    &:hover
+        background: rgba(255, 255, 255, 0.2)
+        transform: translateY(-2px)
+        box-shadow: 0 12px 40px rgba(0, 0, 0, 0.15)
+
+// 轻量玻璃态（更透明）
+@mixin glass_light()
+    background: rgba(255, 255, 255, 0.05)
+    backdrop-filter: blur(8px)
+    -webkit-backdrop-filter: blur(8px)
+    border: 1px solid rgba(255, 255, 255, 0.15)

@@ -1,0 +1,74 @@
+import { alovaInstance } from '@/script/alova'
+import type { Tag } from './tag'
+
+// ==================== 内容接口类型定义 ====================
+export interface Content {
+  id: number
+  title: string
+  content: string
+  authorId: number
+  authorName?: string
+  tags?: Tag[]
+  createdAt: string
+  updatedAt: string
+  viewCount?: number
+  commentCount?: number
+}
+
+export interface CreateContentParams {
+  title: string
+  content: string
+  tags?: number[]
+}
+
+export interface UpdateContentParams {
+  title?: string
+  content?: string
+}
+
+export interface ListContentsParams {
+  page?: number
+  pageSize?: number
+  tagId?: number
+  keyword?: string
+}
+
+// ==================== 内容 API ====================
+export const contentApi = {
+  // 获取内容列表（公开）
+  listContents: (params?: ListContentsParams) => {
+    return alovaInstance.Get<{ list: Content[], total: number }>('/content', {
+      params
+    })
+  },
+
+  // 获取单个内容（公开）
+  getContent: (id: number) => {
+    return alovaInstance.Get<Content>(`/content/${id}`)
+  },
+
+  // 创建内容（需要认证）
+  createContent: (data: CreateContentParams) => {
+    return alovaInstance.Post<Content>('/content', data)
+  },
+
+  // 更新内容（需要认证）
+  updateContent: (id: number, data: UpdateContentParams) => {
+    return alovaInstance.Put(`/content/${id}`, data)
+  },
+
+  // 删除内容（需要认证）
+  deleteContent: (id: number) => {
+    return alovaInstance.Delete(`/content/${id}`)
+  },
+
+  // 为内容添加标签（需要认证）
+  addContentTags: (id: number, tagIds: number[]) => {
+    return alovaInstance.Post(`/content/${id}/tags`, { tagIds })
+  },
+
+  // 移除内容标签（需要认证）
+  removeContentTag: (id: number, tagId: number) => {
+    return alovaInstance.Delete(`/content/${id}/tags/${tagId}`)
+  }
+}

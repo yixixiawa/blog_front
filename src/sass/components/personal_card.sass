@@ -1,0 +1,132 @@
+@use "../style/glass" as glass
+
+// 个人介绍卡片
+.introduce-card
+    @include glass.glass_card()
+    overflow: hidden
+    
+    // 卡片头部
+    :deep(.el-card__header)
+        @include glass.glass_enhanced()
+        padding: 20px
+        text-align: center
+        border-bottom: 1px solid rgba(255, 255, 255, 0.2)
+        
+        .avatar-wrapper
+            display: flex
+            flex-direction: column
+            align-items: center
+            gap: 12px
+            
+            .avatar
+                width: 80px
+                height: 80px
+                border-radius: 50%
+                border: 3px solid rgba(255, 255, 255, 0.3)
+                box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1)
+                transition: transform 0.3s ease
+                
+                &:hover
+                    transform: scale(1.05)
+            
+            .name
+                font-size: 20px
+                font-weight: 600
+                color: var(--el-text-color-primary)
+                margin: 0
+            
+            .bio
+                font-size: 14px
+                color: var(--el-text-color-regular)
+                margin: 4px 0 0 0
+    
+    // 卡片内容
+    :deep(.el-card__body)
+        padding: 16px
+        
+        .stats-wrapper
+            display: flex
+            justify-content: space-around
+            padding: 12px 0
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1)
+            
+            .stat-item
+                text-align: center
+                
+                .stat-value
+                    font-size: 20px
+                    font-weight: 600
+                    color: var(--el-color-primary)
+                    margin-bottom: 4px
+                
+                .stat-label
+                    font-size: 12px
+                    color: var(--el-text-color-secondary)
+        
+        .info-section
+            padding: 12px 0
+            
+            .info-item
+                display: flex
+                align-items: center
+                gap: 8px
+                padding: 8px 0
+                color: var(--el-text-color-regular)
+                font-size: 14px
+                
+                .el-icon
+                    color: var(--el-color-primary)
+    
+    // 卡片底部
+    :deep(.el-card__footer)
+        @include glass.glass_light()
+        padding: 16px
+        text-align: center
+        border-top: 1px solid rgba(255, 255, 255, 0.2)
+        
+        .social-title
+            font-size: 14px
+            color: var(--el-text-color-secondary)
+            margin-bottom: 12px
+        
+        .social-links
+            display: flex
+            justify-content: center
+            gap: 16px
+            
+            .social-icon
+                width: 36px
+                height: 36px
+                display: flex
+                align-items: center
+                justify-content: center
+                border-radius: 50%
+                background: rgba(255, 255, 255, 0.1)
+                transition: all 0.3s ease
+                cursor: pointer
+                
+                &:hover
+                    background: rgba(255, 255, 255, 0.2)
+                    transform: translateY(-2px)
+                    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15)
+                
+                .el-icon
+                    font-size: 18px
+
+// 响应式设计
+@media (max-width: 768px)
+    .introduce-card
+        :deep(.el-card__header)
+            .avatar-wrapper
+                .avatar
+                    width: 60px
+                    height: 60px
+                
+                .name
+                    font-size: 18px
+        
+        :deep(.el-card__body)
+            .stats-wrapper
+                .stat-item
+                    .stat-value
+                        font-size: 16px
