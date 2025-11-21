@@ -7,7 +7,6 @@
         </div>
         <div class="user-info">
           <h3 class="username">{{ userInfo.name }}</h3>
-          <p class="user-title">{{ userInfo.title }}</p>
         </div>
       </div>
     </template>
@@ -103,7 +102,6 @@ import { reactive } from 'vue'
 
 interface UserInfo {
   name: string
-  title: string
   avatar: string
   articleCount: number
   commentCount: number
@@ -115,7 +113,6 @@ interface UserInfo {
 
 const userInfo = reactive<UserInfo>({
   name: 'yixixiawa',
-  title: '全栈开发者 | 技术博主',
   avatar: 'https://cube.elemecdn.com/3/7c/3ea6beec64369c2642b92c6726f1epng.png',
   articleCount: 42,
   commentCount: 156,

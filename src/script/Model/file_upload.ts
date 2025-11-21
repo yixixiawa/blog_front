@@ -20,8 +20,13 @@ export const fileApi = {
     })
   },
 
-  // 获取图片URL
-  getImageUrl: (filename: string) => {
-    return alovaInstance.Get<string>(`/file/image/${filename}`)
+  // 获取所有图片URL
+  getImageUrl: () => {
+    return alovaInstance.Get<string>(`/file/image`)
+  },
+
+  // 获取单个图片URL，用于自建文案
+  getImageUrlDirect: (file: File) => {
+    return alovaInstance.Get<string>(`/file/image/${file.name}`)
   }
 }

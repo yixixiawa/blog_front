@@ -29,13 +29,30 @@ const rules = {
         { min: 6, max: 20, message: '密码长度在6到20个字符之间', trigger: 'blur' }
     ]
 }
-// 登录操作
-userApi.login({
-    username: form.username,
-    password: form.password
-})
 
+const formRef = ref<any>(null)
 
+// 登录操作（替换原有 login 实现）
+const login = async () => {
+    formRef.value.validate(async (valid: boolean) => {
+        if (valid) {
+            try {
+                const response = await userApi.login({
+                    username: form.username,
+                    password: form.password
+                })
+                console.log('登录成功:', response)
+                // 处理登录成功逻辑，例如存储 token，跳转页面等
+            } catch (error) {
+                console.error('登录失败:', error)
+                // 处理登录失败逻辑，例如显示错误消息等
+            }
+        } else {
+            console.log('表单验证失败')
+            return false
+        }
+    })
+}
 
 </script>
 

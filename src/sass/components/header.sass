@@ -3,3 +3,25 @@
 
 .el-header  
     @include glass.glass_light()
+
+.blog-nav
+    display: flex
+    gap: 20px
+    padding: 16px
+    background: var(--el-bg-color)
+    border-bottom: 1px solid var(--el-border-color)
+
+.nav-item
+    padding: 8px 16px
+    text-decoration: none
+    color: var(--el-text-color-regular)
+    border-radius: 4px
+    transition: all 0.3s
+    
+    &:hover
+        background: var(--el-fill-color-light)
+        color: var(--el-color-primary)
+    
+    &.active
+        background: var(--el-color-primary)
+        color: white

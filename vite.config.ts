@@ -30,11 +30,11 @@ export default defineConfig({
       },
     }),
     Components({
-      // 自动导入组件的目录 - 更新为新的文件结构
+      // 自动导入组件的目录 - 修正路径为复数 components
       dirs: [
         'src/components',
         'src/view/backside',
-        'src/view/component',
+        'src/view/components',  // ← 改成复数
         'src/view/2nd_router'
       ],
       // 组件的有效文件扩展名

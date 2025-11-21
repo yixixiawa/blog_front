@@ -1,3 +1,78 @@
 @use "@/sass/style/glass.sass" as glass
 @use "@/sass/style/theme.sass" as theme
 
+// CSS变量定义
+:root
+    --card-border-radius: 20px
+    --card-padding: 30px
+    --glass-bg: rgba(255, 255, 255, 0.1)
+    --glass-border: rgba(255, 255, 255, 0.2)
+    --text-color: white
+    --shadow-color: rgba(0, 0, 0, 0.2)
+    --blur-intensity: 10px
+    --transition-speed: 0.3s
+
+.content-card
+    cursor: pointer
+    border-radius: var(--card-border-radius)
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease
+    position: relative
+    overflow: hidden
+    height: 100%
+    min-height: 300px
+
+    // 3D变换保持子元素
+    transform-style: preserve-3d
+
+    // 玻璃态背景
+    &::before
+        content: ''
+        position: absolute
+        top: 0
+        left: 0
+        right: 0
+        bottom: 0
+        background: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%)
+        z-index: 0
+        pointer-events: none
+
+:deep(.el-card)
+    @include glass.glass_basic()
+    background: var(--glass-bg)
+    backdrop-filter: blur(var(--blur-intensity))
+    -webkit-backdrop-filter: blur(var(--blur-intensity))
+    border: 1px solid var(--glass-border)
+    border-radius: var(--card-border-radius)
+    height: 100%
+    
+    // 卡片头部样式
+    .el-card__header
+        background: transparent
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1)
+        padding: var(--card-padding)
+        text-align: center
+
+    .el-card__body
+        padding: var(--card-padding)
+        background: transparent
+
+.card-icon
+    font-size: 60px
+    margin-bottom: 15px
+    text-align: center
+    filter: drop-shadow(0 2px 8px rgba(0, 0, 0, 0.2))
+
+.title
+    font-size: 24px
+    font-weight: 600
+    color: var(--text-color)
+    text-align: center
+    text-shadow: 0 2px 8px rgba(0, 0, 0, 0.3)
+    margin-bottom: 10px
+
+.description
+    color: rgba(255, 255, 255, 0.8)
+    font-size: 16px
+    line-height: 1.6
+    text-align: center
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.2)
