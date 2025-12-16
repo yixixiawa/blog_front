@@ -35,7 +35,7 @@ export default defineConfig({
         'src/components',
         'src/view/backside',
         'src/view/components',  // ← 改成复数
-        'src/view/2nd_router'
+        'src/view/second_router'
       ],
       // 组件的有效文件扩展名
       extensions: ['vue'],

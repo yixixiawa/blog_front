@@ -13,13 +13,13 @@ export interface Comment {
 }
 
 export interface CreateCommentParams {
-  contentId: number
-  content: string
-  parentId?: number
+  content_id: number
+  comment_text: string
+  parent_id?: number
 }
 
 export interface UpdateCommentParams {
-  content: string
+  comment_text: string
 }
 
 // ==================== 评论 API ====================

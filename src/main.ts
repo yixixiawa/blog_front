@@ -7,6 +7,10 @@ import 'element-plus/dist/index.css'
 import * as ElementPlusIconsVue from '@element-plus/icons-vue'
 import './style.css'
 
+// 导入 Lucent 主题样式
+import '@/sass/style/lucent.sass'
+import '@/sass/style/lucent-bg.sass'
+
 const app = createApp(App)
 const pinia = createPinia()
 

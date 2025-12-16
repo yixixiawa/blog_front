@@ -1,0 +1,160 @@
+@use "@/sass/style/lucent.sass" as *
+@use "@/sass/style/page-bg.sass" as *
+
+.detail-page
+    @include page-background
+    // 覆盖背景图片
+    --page-bg-image: url('/src/bgimage/other/backsidepage.jpg')
+    
+    &.dark-mode
+        --page-bg-image: url('/src/bgimage/other/backsidepage.jpg')
+
+.detail-container
+    max-width: 900px
+    margin: 0 auto
+    padding: 40px 20px
+    position: relative
+    z-index: 1
+    
+    @media (max-width: 768px)
+        padding: 20px 16px
+
+// 返回按钮样式
+.back-btn
+    position: fixed
+    bottom: 40px
+    right: 40px
+    z-index: 100
+    width: 50px
+    height: 50px
+    border-radius: 50%
+    background: var(--lucent-glass-heavy)
+    border: 1px solid var(--lucent-border-light)
+    color: var(--lucent-text-primary)
+    display: flex
+    align-items: center
+    justify-content: center
+    cursor: pointer
+    box-shadow: var(--lucent-shadow-lg)
+    transition: all 0.3s ease
+    -webkit-backdrop-filter: blur(10px)
+    backdrop-filter: blur(10px)
+    
+    &:hover
+        transform: translateY(-2px)
+        background: var(--lucent-primary)
+        color: white
+        border-color: var(--lucent-primary)
+        
+    @media (max-width: 768px)
+        bottom: 20px
+        right: 20px
+        width: 44px
+        height: 44px
+
+.article-card
+    @include lucent-card
+    padding: 40px
+    margin-bottom: 40px
+    
+    @media (max-width: 768px)
+        padding: 24px
+
+.article-header
+    margin-bottom: 32px
+    text-align: center
+    border-bottom: 1px solid var(--lucent-border-light)
+    padding-bottom: 24px
+
+.article-title
+    font-size: 2.5rem
+    font-weight: 700
+    color: var(--lucent-text-primary)
+    margin-bottom: 16px
+    line-height: 1.3
+    
+    @media (max-width: 768px)
+        font-size: 1.8rem
+
+.article-meta
+    display: flex
+    justify-content: center
+    gap: 24px
+    color: var(--lucent-text-secondary)
+    font-size: 0.95rem
+    
+    span
+        display: flex
+        align-items: center
+        gap: 6px
+
+.article-content
+    color: var(--lucent-text-primary)
+    line-height: 1.8
+    font-size: 1.1rem
+    
+    // Markdown 样式适配
+    h1, h2, h3, h4, h5, h6
+        color: var(--lucent-text-primary)
+        margin-top: 1.5em
+        margin-bottom: 0.8em
+        font-weight: 600
+        
+    p
+        margin-bottom: 1.2em
+        
+    a
+        color: var(--lucent-primary)
+        text-decoration: none
+        border-bottom: 1px dashed var(--lucent-primary)
+        transition: all 0.2s
+        
+        &:hover
+            color: var(--lucent-accent)
+            border-bottom-style: solid
+            
+    img
+        max-width: 100%
+        border-radius: var(--lucent-radius-md)
+        box-shadow: var(--lucent-shadow-sm)
+        margin: 20px 0
+        
+    blockquote
+        border-left: 4px solid var(--lucent-primary)
+        background: var(--lucent-glass-light)
+        padding: 16px 24px
+        margin: 20px 0
+        border-radius: 0 var(--lucent-radius-sm) var(--lucent-radius-sm) 0
+        color: var(--lucent-text-secondary)
+        
+    code
+        background: var(--lucent-glass-medium)
+        padding: 2px 6px
+        border-radius: 4px
+        font-family: 'Fira Code', monospace
+        font-size: 0.9em
+        color: var(--lucent-accent)
+        
+    pre
+        background: rgba(0, 0, 0, 0.8)
+        padding: 20px
+        border-radius: var(--lucent-radius-md)
+        overflow-x: auto
+        margin: 20px 0
+        
+        code
+            background: transparent
+            padding: 0
+            color: #e5e7eb
+
+.article-tags
+    margin-top: 40px
+    padding-top: 24px
+    border-top: 1px solid var(--lucent-border-light)
+    display: flex
+    gap: 12px
+    flex-wrap: wrap
+
+.comments-section
+    @include lucent-card
+    padding: 32px

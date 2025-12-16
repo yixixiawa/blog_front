@@ -1,0 +1,66 @@
+@use "@/sass/style/lucent.sass" as *
+@use "@/sass/style/page-bg.sass" as *
+
+.home-page
+    @include page-background
+
+.main-layout
+    display: flex
+    max-width: 1400px
+    margin: 0 auto
+    padding: 20px
+    gap: 20px
+    position: relative
+    z-index: 1
+    
+    @media (max-width: 768px)
+        padding: 16px
+        gap: 0
+
+.home-aside
+    flex-shrink: 0
+
+.home-container
+    flex: 1
+    min-width: 0
+
+// 全局样式覆盖
+:deep(.el-tag)
+    background: var(--lucent-glass-light)
+    border-color: var(--lucent-border-light)
+    color: var(--lucent-text-primary)
+    
+    &.el-tag--primary
+        background: var(--lucent-primary)
+        border-color: var(--lucent-primary)
+        color: white
+        
+    &.el-tag--info
+        background: var(--lucent-glass-medium)
+        border-color: var(--lucent-border-medium)
+
+:deep(.el-button)
+    @include lucent-button
+    
+    &.el-button--primary
+        background: var(--lucent-gradient-primary)
+        border: none
+        color: white
+        
+        &:hover
+            transform: translateY(-2px)
+            box-shadow: var(--lucent-shadow-glow)
+
+:deep(.el-empty)
+    background: var(--lucent-glass-light)
+    -webkit-backdrop-filter: blur(var(--lucent-blur-md))
+    backdrop-filter: blur(var(--lucent-blur-md))
+    border-radius: var(--lucent-radius-lg)
+    padding: 40px
+    
+    .el-empty__description
+        color: var(--lucent-text-secondary)
+
+@media (max-width: 768px)
+    .main-layout
+        flex-direction: column

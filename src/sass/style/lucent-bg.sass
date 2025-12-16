@@ -1,0 +1,228 @@
+// 动态背景样式
+.lucent-bg
+    position: fixed
+    top: 0
+    left: 0
+    width: 100%
+    height: 100%
+    z-index: -1
+    overflow: hidden
+
+// 渐变背景
+.lucent-bg-gradient
+    @extend .lucent-bg
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe)
+    background-size: 400% 400%
+    animation: lucent-gradient-shift 15s ease infinite
+
+// 粒子背景
+.lucent-bg-particles
+    @extend .lucent-bg
+    background: radial-gradient(circle at 20% 50%, rgba(102, 126, 234, 0.3) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.3) 0%, transparent 50%), radial-gradient(circle at 40% 70%, rgba(139, 92, 246, 0.3) 0%, transparent 50%)
+
+// 图片背景 + 毛玻璃
+.lucent-bg-image
+    @extend .lucent-bg
+    background-image: url('@/bgimage/light/lightimg4.jpg')
+    background-size: cover
+    background-position: center
+    background-attachment: fixed
+    
+    &::after
+        content: ''
+        position: absolute
+        top: 0
+        left: 0
+        width: 100%
+        height: 100%
+        background: rgba(0, 0, 0, 0.3)
+        -webkit-backdrop-filter: blur(8px)
+        backdrop-filter: blur(8px)
+
+// 网格背景
+.lucent-bg-grid
+    @extend .lucent-bg
+    background-color: #0a0a0a
+    background-image: linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px), linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px)
+    background-size: 50px 50px
+
+// 波浪背景
+.lucent-bg-wave
+    @extend .lucent-bg
+    background: linear-gradient(to bottom, #667eea 0%, #764ba2 100%)
+    
+    &::before
+        content: ''
+        position: absolute
+        bottom: 0
+        left: 0
+        width: 100%
+        height: 200px
+        background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 320'%3E%3Cpath fill='%23ffffff' fill-opacity='0.1' d='M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,112C672,96,768,96,864,112C960,128,1056,160,1152,160C1248,160,1344,128,1392,112L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z'%3E%3C/path%3E%3C/svg%3E") no-repeat bottom
+        background-size: cover
+        animation: lucent-wave 10s ease-in-out infinite
+
+// 星空背景
+.lucent-bg-stars
+    @extend .lucent-bg
+    background: radial-gradient(2px 2px at 20% 80%, white, transparent), radial-gradient(2px 2px at 60% 30%, white, transparent), radial-gradient(1px 1px at 50% 50%, white, transparent), radial-gradient(1px 1px at 80% 10%, white, transparent), radial-gradient(2px 2px at 90% 60%, white, transparent), radial-gradient(1px 1px at 33% 70%, white, transparent), radial-gradient(1px 1px at 75% 80%, white, transparent)
+    background-color: #0a0a1a
+    background-size: 200% 200%
+    animation: lucent-stars 30s linear infinite
+
+// Aurora 极光背景
+.lucent-bg-aurora
+    @extend .lucent-bg
+    background: linear-gradient(to bottom, #0a0a1a 0%, #1a0a2e 50%, #0a0a1a 100%)
+    
+    &::before,
+    &::after
+        content: ''
+        position: absolute
+        width: 100%
+        height: 100%
+        opacity: 0.6
+    
+    &::before
+        background: radial-gradient(ellipse at 50% 0%, rgba(102, 126, 234, 0.5) 0%, transparent 60%)
+        animation: lucent-aurora-1 15s ease-in-out infinite
+    
+    &::after
+        background: radial-gradient(ellipse at 80% 50%, rgba(236, 72, 153, 0.4) 0%, transparent 60%)
+        animation: lucent-aurora-2 20s ease-in-out infinite reverse
+
+// 泡泡背景
+.lucent-bg-bubbles
+    @extend .lucent-bg
+    background: linear-gradient(to bottom, #667eea 0%, #764ba2 100%)
+    
+    .bubble
+        position: absolute
+        bottom: -100px
+        width: 40px
+        height: 40px
+        background: rgba(255, 255, 255, 0.1)
+        border-radius: 50%
+        opacity: 0.5
+        animation: lucent-bubble-rise 10s infinite ease-in
+
+// 生成泡泡样式 - 使用循环
+@for $i from 1 through 10
+    .lucent-bg-bubbles .bubble:nth-child(#{$i})
+        left: ($i * 10 - 5) * 1%
+        width: (20 + $i * 3) * 1px
+        height: (20 + $i * 3) * 1px
+        animation-duration: (8 + $i * 0.8) * 1s
+        animation-delay: ($i * 0.5) * 1s
+
+// ========================================
+// 背景动画
+// ========================================
+
+@keyframes lucent-wave
+    0%, 100%
+        transform: translateX(0)
+    50%
+        transform: translateX(-50px)
+
+@keyframes lucent-stars
+    0%
+        background-position: 0% 0%
+    100%
+        background-position: 100% 100%
+
+@keyframes lucent-aurora-1
+    0%, 100%
+        transform: translateY(0) scale(1)
+        opacity: 0.6
+    50%
+        transform: translateY(-100px) scale(1.2)
+        opacity: 0.8
+
+@keyframes lucent-aurora-2
+    0%, 100%
+        transform: translateX(0) scale(1)
+        opacity: 0.4
+    50%
+        transform: translateX(100px) scale(1.3)
+        opacity: 0.6
+
+@keyframes lucent-bubble-rise
+    0%
+        bottom: -100px
+        opacity: 0
+    10%
+        opacity: 0.5
+    90%
+        opacity: 0.5
+    100%
+        bottom: 100vh
+        opacity: 0
+
+// ========================================
+// 页面容器样式
+// ========================================
+
+.lucent-page
+    position: relative
+    min-height: 100vh
+    padding-top: 80px
+    
+    // 默认使用渐变背景
+    &::before
+        @extend .lucent-bg-gradient
+
+// 主题变体
+.lucent-page-dark
+    @extend .lucent-page
+    
+    &::before
+        background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #533483)
+
+.lucent-page-light
+    @extend .lucent-page
+    
+    &::before
+        background: linear-gradient(-45deg, #ffecd2, #fcb69f, #ff9a9e, #fad0c4)
+
+// ========================================
+// 容器玻璃态样式
+// ========================================
+
+.lucent-glass-container
+    position: relative
+    max-width: 1400px
+    margin: 0 auto
+    padding: 40px 20px
+    
+    &::before
+        content: ''
+        position: absolute
+        top: 0
+        left: 0
+        right: 0
+        bottom: 0
+        background: var(--lucent-glass-light)
+        -webkit-backdrop-filter: blur(var(--lucent-blur-lg))
+        backdrop-filter: blur(var(--lucent-blur-lg))
+        border-radius: var(--lucent-radius-xl)
+        z-index: -1
+
+// ========================================
+// 响应式布局
+// ========================================
+
+@media (max-width: 1200px)
+    .lucent-glass-container
+        padding: 30px 15px
+
+@media (max-width: 768px)
+    .lucent-glass-container
+        padding: 20px 10px
+        
+        &::before
+            border-radius: var(--lucent-radius-lg)
+
+@media (max-width: 480px)
+    .lucent-page
+        padding-top: 60px

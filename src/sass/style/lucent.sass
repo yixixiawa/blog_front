@@ -1,0 +1,319 @@
+// 颜色变量
+:root
+    // 默认浅色主题变量 (适配纯白背景 lightimg4)
+    --lucent-primary: #6366f1
+    --lucent-secondary: #8b5cf6
+    --lucent-accent: #ec4899
+    
+    // 玻璃态颜色 - 浅色模式 (加深一点以在白色背景上可见)
+    --lucent-glass-light: rgba(255, 255, 255, 0.6)
+    --lucent-glass-medium: rgba(255, 255, 255, 0.75)
+    --lucent-glass-heavy: rgba(255, 255, 255, 0.9)
+    --lucent-glass-dark: rgba(0, 0, 0, 0.05)
+    
+    // 边框颜色 - 浅色模式 (加深以增加对比度)
+    --lucent-border-light: rgba(0, 0, 0, 0.08)
+    --lucent-border-medium: rgba(0, 0, 0, 0.12)
+    --lucent-border-glow: rgba(99, 102, 241, 0.4)
+    
+    // 阴影 - 浅色模式
+    --lucent-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.05)
+    --lucent-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.08)
+    --lucent-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12)
+    --lucent-shadow-glow: 0 0 20px rgba(99, 102, 241, 0.2)
+    
+    // 文字颜色 - 浅色模式 (深色文字)
+    --lucent-text-primary: rgba(0, 0, 0, 0.85)
+    --lucent-text-secondary: rgba(0, 0, 0, 0.65)
+    --lucent-text-tertiary: rgba(0, 0, 0, 0.45)
+    
+    // 渐变
+    --lucent-gradient-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%)
+    --lucent-gradient-secondary: linear-gradient(135deg, #f093fb 0%, #f5576c 100%)
+    --lucent-gradient-accent: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%)
+    --lucent-gradient-sunset: linear-gradient(135deg, #fa709a 0%, #fee140 100%)
+    
+    // 尺寸
+    --lucent-radius-sm: 12px
+    --lucent-radius-md: 16px
+    --lucent-radius-lg: 24px
+    --lucent-radius-xl: 32px
+    
+    // 模糊度
+    --lucent-blur-sm: 8px
+    --lucent-blur-md: 16px
+    --lucent-blur-lg: 24px
+
+// 深色主题变量 (适配纯黑背景 darkimg)
+[data-theme='dark']
+    // 玻璃态颜色 - 深色模式
+    --lucent-glass-light: rgba(0, 0, 0, 0.4)
+    --lucent-glass-medium: rgba(0, 0, 0, 0.6)
+    --lucent-glass-heavy: rgba(0, 0, 0, 0.8)
+    --lucent-glass-dark: rgba(0, 0, 0, 0.9)
+    
+    // 边框颜色 - 深色模式
+    --lucent-border-light: rgba(255, 255, 255, 0.1)
+    --lucent-border-medium: rgba(255, 255, 255, 0.15)
+    --lucent-border-glow: rgba(99, 102, 241, 0.5)
+    
+    // 阴影 - 深色模式
+    --lucent-shadow-sm: 0 4px 16px rgba(0, 0, 0, 0.3)
+    --lucent-shadow-md: 0 8px 32px rgba(0, 0, 0, 0.4)
+    --lucent-shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.5)
+    --lucent-shadow-glow: 0 0 20px rgba(99, 102, 241, 0.4)
+    
+    // 文字颜色 - 深色模式 (浅色文字)
+    --lucent-text-primary: rgba(255, 255, 255, 0.95)
+    --lucent-text-secondary: rgba(255, 255, 255, 0.7)
+    --lucent-text-tertiary: rgba(255, 255, 255, 0.5)
+
+// 基础玻璃态
+@mixin lucent-glass
+    background: var(--lucent-glass-light)
+    backdrop-filter: blur(var(--lucent-blur-md))
+    -webkit-backdrop-filter: blur(var(--lucent-blur-md))
+    border: 1px solid var(--lucent-border-light)
+
+// 增强玻璃态
+@mixin lucent-glass-enhanced
+    background: var(--lucent-glass-medium)
+    backdrop-filter: blur(var(--lucent-blur-lg))
+    -webkit-backdrop-filter: blur(var(--lucent-blur-lg))
+    border: 1px solid var(--lucent-border-medium)
+
+// 卡片玻璃态
+@mixin lucent-card
+    @include lucent-glass
+    border-radius: var(--lucent-radius-lg)
+    box-shadow: var(--lucent-shadow-md)
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1)
+    overflow: hidden
+    position: relative
+    
+    // 渐变边框效果
+    &::before
+        content: ''
+        position: absolute
+        top: 0
+        left: 0
+        right: 0
+        bottom: 0
+        border-radius: var(--lucent-radius-lg)
+        padding: 1px
+        background: var(--lucent-gradient-primary)
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)
+        mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0)
+        -webkit-mask-composite: xor
+        mask-composite: exclude
+        opacity: 0
+        transition: opacity 0.4s ease
+        pointer-events: none
+    
+    &:hover
+        transform: translateY(-8px)
+        box-shadow: var(--lucent-shadow-lg), var(--lucent-shadow-glow)
+        background: var(--lucent-glass-medium)
+        
+        &::before
+            opacity: 1
+
+// 按钮玻璃态
+@mixin lucent-button
+    @include lucent-glass
+    border-radius: var(--lucent-radius-md)
+    padding: 12px 28px
+    font-weight: 600
+    letter-spacing: 0.5px
+    cursor: pointer
+    transition: all 0.3s ease
+    position: relative
+    overflow: hidden
+    
+    &::after
+        content: ''
+        position: absolute
+        top: 50%
+        left: 50%
+        width: 0
+        height: 0
+        border-radius: 50%
+        background: rgba(255, 255, 255, 0.3)
+        transform: translate(-50%, -50%)
+        transition: width 0.6s, height 0.6s
+    
+    &:hover
+        transform: scale(1.05)
+        box-shadow: var(--lucent-shadow-md)
+        
+        &::after
+            width: 300px
+            height: 300px
+
+// 光晕效果
+@mixin lucent-glow($color: var(--lucent-primary))
+    position: relative
+    
+    &::after
+        content: ''
+        position: absolute
+        top: 50%
+        left: 50%
+        width: 80%
+        height: 80%
+        background: radial-gradient(circle, $color 0%, transparent 70%)
+        opacity: 0
+        transform: translate(-50%, -50%)
+        transition: opacity 0.5s ease
+        pointer-events: none
+        z-index: -1
+    
+    &:hover::after
+        opacity: 0.3
+
+// 文字渐变
+@mixin lucent-text-gradient($gradient: var(--lucent-gradient-primary))
+    background: $gradient
+    -webkit-background-clip: text
+    -webkit-text-fill-color: transparent
+    background-clip: text
+
+// 流动背景
+@mixin lucent-animated-bg
+    background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #4facfe)
+    background-size: 400% 400%
+    animation: lucent-gradient-shift 15s ease infinite
+
+// 浮动动画
+@mixin lucent-float
+    animation: lucent-float 6s ease-in-out infinite
+
+// ========================================
+// 动画
+// ========================================
+
+@keyframes lucent-gradient-shift
+    0%
+        background-position: 0% 50%
+    50%
+        background-position: 100% 50%
+    100%
+        background-position: 0% 50%
+
+@keyframes lucent-float
+    0%, 100%
+        transform: translateY(0px)
+    50%
+        transform: translateY(-20px)
+
+@keyframes lucent-pulse
+    0%, 100%
+        opacity: 1
+    50%
+        opacity: 0.5
+
+@keyframes lucent-shimmer
+    0%
+        background-position: -200% center
+    100%
+        background-position: 200% center
+
+@keyframes lucent-fade-in-up
+    from
+        opacity: 0
+        transform: translateY(30px)
+    to
+        opacity: 1
+        transform: translateY(0)
+
+@keyframes lucent-fade-in-down
+    from
+        opacity: 0
+        transform: translateY(-30px)
+    to
+        opacity: 1
+        transform: translateY(0)
+
+@keyframes lucent-scale-in
+    from
+        opacity: 0
+        transform: scale(0.8)
+    to
+        opacity: 1
+        transform: scale(1)
+
+@keyframes lucent-slide-in-left
+    from
+        opacity: 0
+        transform: translateX(-50px)
+    to
+        opacity: 1
+        transform: translateX(0)
+
+@keyframes lucent-slide-in-right
+    from
+        opacity: 0
+        transform: translateX(50px)
+    to
+        opacity: 1
+        transform: translateX(0)
+
+// ========================================
+// 工具类
+// ========================================
+
+.lucent-container
+    max-width: 1400px
+    margin: 0 auto
+    padding: 0 20px
+
+.lucent-section
+    padding: 80px 0
+
+.lucent-glass
+    @include lucent-glass
+
+.lucent-card
+    @include lucent-card
+
+.lucent-button
+    @include lucent-button
+
+.lucent-text-gradient
+    @include lucent-text-gradient
+
+.lucent-glow
+    @include lucent-glow
+
+.lucent-float
+    @include lucent-float
+
+// 文字样式
+.lucent-title
+    font-size: 48px
+    font-weight: 700
+    color: var(--lucent-text-primary)
+    margin-bottom: 20px
+    line-height: 1.2
+
+.lucent-subtitle
+    font-size: 24px
+    font-weight: 600
+    color: var(--lucent-text-secondary)
+    margin-bottom: 16px
+
+.lucent-body
+    font-size: 16px
+    color: var(--lucent-text-secondary)
+    line-height: 1.8
+
+// 响应式
+@media (max-width: 768px)
+    .lucent-title
+        font-size: 32px
+    
+    .lucent-subtitle
+        font-size: 20px
+    
+    .lucent-section
+        padding: 40px 0

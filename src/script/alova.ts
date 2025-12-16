@@ -4,7 +4,7 @@ import VueHook from 'alova/vue'
 import { ElMessage } from 'element-plus'
 
 // API 基础地址
-const BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://127.0.0.1:18800'
+const BASE_URL = 'http://127.0.0.1:18800'
 
 // 创建 alova 实例
 export const alovaInstance = createAlova({
@@ -21,19 +21,23 @@ export const alovaInstance = createAlova({
     }
   },
 
-  // 响应拦截器
   responded: {
     // 成功响应
     onSuccess: async (response, method) => {
       const json = await response.json()
       
+      // 兼容后端返回的大写字段 Code/Message/Data
+      const code = json.code ?? json.Code
+      const message = json.message ?? json.Message
+      const data = json.data ?? json.Data
+
       // 统一处理响应格式
-      if (json.code !== 200 && json.code !== undefined) {
-        ElMessage.error(json.message || '请求失败')
-        throw new Error(json.message)
+      if (code !== 200 && code !== undefined) {
+        ElMessage.error(message || '请求失败')
+        throw new Error(message)
       }
       
-      return json.data || json
+      return data || json
     },
     
     // 错误响应

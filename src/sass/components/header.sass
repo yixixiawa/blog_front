@@ -1,27 +1,92 @@
 @use "@/sass/style/glass.sass" as glass
+@use "@/sass/style/lucent.sass" as *
 
+.blog-header
+    position: sticky
+    top: 0
+    z-index: 1000
+    @include glass.glass_enhanced()
+    padding: 0
+    border-bottom: 1px solid var(--lucent-border-light)
 
-.el-header  
-    @include glass.glass_light()
-
-.blog-nav
+.header-container
+    max-width: 1400px
+    margin: 0 auto
+    padding: 16px 32px
     display: flex
-    gap: 20px
-    padding: 16px
-    background: var(--el-bg-color)
-    border-bottom: 1px solid var(--el-border-color)
+    justify-content: space-between
+    align-items: center
 
-.nav-item
-    padding: 8px 16px
-    text-decoration: none
-    color: var(--el-text-color-regular)
-    border-radius: 4px
-    transition: all 0.3s
+.header-title
+    h1
+        font-size: 28px
+        font-weight: 700
+        background: var(--lucent-gradient-primary)
+        -webkit-background-clip: text
+        -webkit-text-fill-color: transparent
+        background-clip: text
+        margin: 0
+        letter-spacing: 1px
+        text-shadow: 0 0 30px rgba(99, 102, 241, 0.3)
+
+.mobile-tag-toggle
+    display: none
     
-    &:hover
-        background: var(--el-fill-color-light)
-        color: var(--el-color-primary)
+    @media (max-width: 768px)
+        display: block
     
-    &.active
-        background: var(--el-color-primary)
-        color: white
+    .toggle-btn
+        @include glass.glass_basic()
+        border: 1px solid var(--lucent-border-light)
+        color: var(--lucent-text-primary)
+        transition: all 0.3s ease
+        
+        &:hover
+            background: var(--lucent-glass-medium)
+            transform: scale(1.05)
+            box-shadow: var(--lucent-shadow-glow)
+
+.mobile-tags-collapse
+    background: transparent
+    border: none
+    
+    :deep(.el-collapse-item__header)
+        background: transparent
+        border: none
+        color: var(--lucent-text-primary)
+        padding: 12px 32px
+        font-size: 16px
+        font-weight: 500
+        
+    :deep(.el-collapse-item__wrap)
+        background: transparent
+        border: none
+        
+    :deep(.el-collapse-item__content)
+        padding: 12px 32px 24px
+        color: var(--lucent-text-primary)
+
+.collapse-title
+    color: var(--lucent-text-primary)
+
+.mobile-tags-content
+    display: flex
+    flex-wrap: wrap
+    gap: 8px
+    
+    .tag-item
+        cursor: pointer
+        transition: all 0.3s ease
+        @include glass.glass_basic()
+        border: 1px solid var(--lucent-border-light)
+        
+        &:hover
+            transform: translateY(-2px)
+            box-shadow: var(--lucent-shadow-md)
+
+@media (max-width: 768px)
+    .header-container
+        padding: 12px 16px
+        
+    .header-title h1
+        font-size: 22px

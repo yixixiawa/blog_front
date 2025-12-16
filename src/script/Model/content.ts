@@ -49,26 +49,26 @@ export const contentApi = {
 
   // 创建内容（需要认证）
   createContent: (data: CreateContentParams) => {
-    return alovaInstance.Post<Content>('/content', data)
+    return alovaInstance.Post<Content>('/content/content_auth', data)
   },
 
   // 更新内容（需要认证）
   updateContent: (id: number, data: UpdateContentParams) => {
-    return alovaInstance.Put(`/content/${id}`, data)
+    return alovaInstance.Put(`/content/content_auth/${id}`, data)
   },
 
   // 删除内容（需要认证）
   deleteContent: (id: number) => {
-    return alovaInstance.Delete(`/content/${id}`)
+    return alovaInstance.Delete(`/content/content_auth/${id}`)
   },
 
   // 为内容添加标签（需要认证）
   addContentTags: (id: number, tagIds: number[]) => {
-    return alovaInstance.Post(`/content/${id}/tags`, { tagIds })
+    return alovaInstance.Post(`/content/content_auth/${id}/tags`, { tag_ids: tagIds })
   },
 
   // 移除内容标签（需要认证）
   removeContentTag: (id: number, tagId: number) => {
-    return alovaInstance.Delete(`/content/${id}/tags/${tagId}`)
+    return alovaInstance.Delete(`/content/content_auth/${id}/tags/${tagId}`)
   }
 }

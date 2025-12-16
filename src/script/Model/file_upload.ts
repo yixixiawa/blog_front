@@ -1,12 +1,10 @@
 import { alovaInstance } from '@/script/alova'
 
-// ==================== 文件接口类型定义 ====================
 export interface UploadResponse {
   url: string
   filename: string
 }
 
-// ==================== 文件 API ====================
 export const fileApi = {
   // 上传文件
   uploadFile: (file: File) => {
@@ -20,13 +18,13 @@ export const fileApi = {
     })
   },
 
-  // 获取所有图片URL
-  getImageUrl: () => {
-    return alovaInstance.Get<string>(`/file/image`)
+  // 获取图片列表
+  listFiles: () => {
+    return alovaInstance.Get<string[]>('/file/list')
   },
 
-  // 获取单个图片URL，用于自建文案
-  getImageUrlDirect: (file: File) => {
-    return alovaInstance.Get<string>(`/file/image/${file.name}`)
+  // 获取文章关联图片
+  getContentFiles: (contentId: number) => {
+    return alovaInstance.Get<string[]>(`/file/content/${contentId}`)
   }
 }

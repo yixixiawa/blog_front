@@ -1,0 +1,29 @@
+// 页面背景样式混入
+@mixin page-background
+    // 定义背景图片变量
+    --page-bg-image: url('/src/bgimage/light/lightimg4.jpg')
+    
+    min-height: 100vh
+    background-image: var(--page-bg-image)
+    background-repeat: no-repeat
+    background-position: center center
+    background-size: cover
+    background-attachment: fixed
+    position: relative
+    transition: background-image 0.3s ease
+
+    // 使用 class 切换背景
+    &.dark-mode
+        --page-bg-image: url('/src/bgimage/dark/darkimg.jpg')
+    
+    // 添加动态背景效果
+    &::before
+        content: ''
+        position: fixed
+        top: 0
+        left: 0
+        right: 0
+        bottom: 0
+        background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.2) 0%, transparent 50%), radial-gradient(circle at 80% 80%, rgba(236, 72, 153, 0.2) 0%, transparent 50%)
+        pointer-events: none
+        z-index: 0

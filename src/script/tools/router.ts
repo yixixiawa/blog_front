@@ -1,46 +1,24 @@
+import Detail from "@/view/second_router/detail.vue";
+import Testingpage from "@/view/components/testingpage.vue";
+import Home from "@/view/home.vue";
 import { createRouter, createWebHistory } from "vue-router";
 
-import Home from "@/view/home.vue";
-import Index from "@/view/2nd_router/index.vue";
-import Img from "@/view/2nd_router/img.vue";
-import Shipin from "@/view/2nd_router/shipin.vue";
-import Detail from "@/view/2nd_router/detail.vue";
 
 const routes = [
     {
         path: '/',
-        redirect: '/home/index'
+        name: 'home',
+        component: Home
     },
     {
-        path: '/home',
-        component: Home,
-        children: [
-            {
-                path: '',
-                name: 'home-default',
-                redirect: 'index'
-            },
-            {
-                name: 'index',
-                path: 'index',
-                component: Index,
-            },
-            {
-                name: 'img',
-                path: 'img',
-                component: Img,
-            },
-            {
-                name: 'shipin',
-                path: 'shipin',
-                component: Shipin,
-            },
-            {
-                name: 'detail',
-                path: 'detail/:id',
-                component: Detail
-            }
-        ]
+        path: '/detail/:id',
+        name: 'detail',
+        component: Detail
+    },
+    {
+        path: '/test',
+        name: 'test',
+        component: Testingpage
     }
 ]
 
