@@ -10,14 +10,12 @@ export interface Tag {
 }
 
 export interface CreateTagParams {
-  name: string
-  color?: string
+  tag_name: string
   description?: string
 }
 
 export interface UpdateTagParams {
-  name?: string
-  color?: string
+  tag_name?: string
   description?: string
 }
 

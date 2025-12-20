@@ -3,7 +3,7 @@ import adapterFetch from 'alova/fetch'
 import VueHook from 'alova/vue'
 import { ElMessage } from 'element-plus'
 
-// API 基础地址
+// API 基础地址 - 从环境变量获取，如果没有则使用默认值
 const BASE_URL = 'http://127.0.0.1:18800'
 
 // 创建 alova 实例

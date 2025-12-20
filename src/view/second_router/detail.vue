@@ -55,7 +55,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import MarkdownIt from 'markdown-it'
+import { marked } from 'marked'
 import hljs from 'highlight.js'
 import 'highlight.js/styles/atom-one-dark.css'
 import { User, Calendar, View, ArrowLeft } from '@element-plus/icons-vue'
@@ -69,25 +69,11 @@ const article = ref<Content | null>(null)
 const loading = ref(true)
 const isDark = ref(false)
 
-// 初始化 Markdown 解析器
-const md = new MarkdownIt({
-    html: true,
-    linkify: true,
-    typographer: true,
-    breaks: true
+// 配置 marked
+marked.setOptions({
+    breaks: true,
+    gfm: true
 })
-
-// 配置高亮 (单独配置以避免初始化时的循环引用问题)
-md.options.highlight = function (str, lang) {
-    if (lang && hljs.getLanguage(lang)) {
-        try {
-            return '<pre class="hljs"><code>' +
-                   hljs.highlight(str, { language: lang, ignoreIllegals: true }).value +
-                   '</code></pre>';
-        } catch (__) {}
-    }
-    return '<pre class="hljs"><code>' + md.utils.escapeHtml(str) + '</code></pre>';
-}
 
 // 返回上一页
 const goBack = () => {
@@ -99,7 +85,7 @@ const renderedContent = computed(() => {
     if (!article.value?.content) return ''
     // 处理可能存在的转义换行符
     const content = article.value.content.replace(/\\n/g, '\n')
-    return md.render(content)
+    return marked(content)
 })
 
 // 格式化日期
@@ -145,7 +131,6 @@ const fetchArticle = async () => {
     }
 }
 
-// 主题相关逻辑
 const updateTheme = () => {
     isDark.value = document.documentElement.getAttribute('data-theme') === 'dark'
 }

@@ -1,59 +1,170 @@
 <template>
-    <div>
-        <el-form ref="form" :model="form" :rules="rules" label-width="80px">
-            <el-form-item label="账号" prop="name">
-                <el-input placeholder="请填写账号" :maxLength="20" v-model="form.username"></el-input>
-            </el-form-item>
-            <el-form-item label="密码" prop="password">
-                <el-input type="password" placeholder="请填写密码" v-model="form.password"></el-input>
-            </el-form-item>
-        </el-form>
+    <div class="hero" :style="{ backgroundImage: `url(${bgImage})`, backgroundSize: 'cover', backgroundPosition: 'center' }">
+        <div class="theme-switch" @click="toggleTheme">
+            <el-icon :size="24" :color="isDark ? '#fff' : '#333'">
+                <component :is="isDark ? 'Moon' : 'Sunny'" />
+            </el-icon>
+        </div>
+        <div class="main-box" :class="{ 'light-theme': !isDark }">
+            <div class="form-box">
+                <div id="after" :style="{ left: isLogin ? '50%' : '0', top: '0' }"></div>
+                <div class="button-box">
+                    <div id="btn" :style="{ left: isLogin ? '0px' : '110px' }"></div>
+                    <button 
+                        id="log" 
+                        type="button" 
+                        class="toggle-btn" 
+                        :style="{ color: isLogin ? '#252525' : 'rgb(234, 234, 235)' }"
+                        @click="toggle('login')"
+                    >登录</button>
+                    <button 
+                        id="reg" 
+                        type="button" 
+                        class="toggle-btn" 
+                        :style="{ color: !isLogin ? '#252525' : 'rgb(234, 234, 235)' }"
+                        @click="toggle('register')"
+                    >注册</button>
+                </div>
+                <!-- <div class="social-icons">
+                    <a class="icon-link" href="#">
+                        <i class="fab fa-facebook cont-icon"></i>
+                    </a>
+                    <a class="icon-link" href="#">
+                        <i class="fab fa-instagram cont-icon"></i>
+                    </a>
+                    <a class="icon-link" href="#">
+                        <i class="fab fa-github cont-icon"></i>
+                    </a>
+                </div> -->
+                
+                <div class="forms-container" :style="{ transform: isLogin ? 'translateX(0)' : 'translateX(-50%)' }">
+                    <!-- Login Form -->
+                    <form class="input-group login-form" @submit.prevent="handleLogin">
+                        <input type="text" class="input-field" placeholder="账号" required v-model="loginForm.username">
+                        <input type="password" class="input-field" placeholder="密码" required v-model="loginForm.password">
+                        <input type="submit" class="submit-btn" value="登录">
+                    </form>
+                    
+                    <!-- Register Form -->
+                    <form class="input-group register-form" @submit.prevent="handleRegister">
+                        <input type="text" class="input-field" placeholder="账号" required v-model="registerForm.username">
+                        <input type="email" class="input-field" placeholder="邮箱" required v-model="registerForm.email">
+
+                        <div class="verify-box">
+                            <input type="text" class="input-field" placeholder="验证码" required v-model="registerForm.verification_code">
+                            <button type="button" class="send-btn" @click="handleSendCode" :disabled="countdown > 0">
+                                {{ countdown > 0 ? `${countdown}s` : '发送' }}
+                            </button>
+                        </div>
+
+                        <input type="password" class="input-field" placeholder="密码" required v-model="registerForm.password">
+                        <input type="password" class="input-field" placeholder="确认密码" required v-model="registerForm.confirmPassword">
+                        <input type="submit" class="submit-btn" value="注册">
+                    </form>
+                </div>
+            </div>
+            <span class="sp sp-t"></span>
+            <span class="sp sp-r"></span>
+            <span class="sp sp-b"></span>
+            <span class="sp sp-l"></span>
+        </div>
     </div>
 </template>
 
 <script setup lang="ts">
-import { userApi } from '@/script/Model/Model'
+import { ref, reactive, computed } from 'vue'
+import { userLogin, userRegister } from '@/script/function/user_function'
+import { SendVerificationEmail } from '@/script/function/email'
+import { ElMessage } from 'element-plus'
+import { useRouter } from 'vue-router'
+import { Moon, Sunny } from '@element-plus/icons-vue'
+import darkBg from '@/bgimage/dark/darkimg2.jpg'
+import lightBg from '@/bgimage/light/lightimg2.jpg'
 
-const form = reactive({
+const router = useRouter()
+const isLogin = ref(true)
+const isDark = ref(true)
+const countdown = ref(0)
+let timer: any = null
+
+const bgImage = computed(() => isDark.value ? darkBg : lightBg)
+
+const toggleTheme = () => {
+    isDark.value = !isDark.value
+}
+
+const loginForm = reactive({
     username: '',
     password: ''
 })
 
-const rules = {
-    username: [
-        { required: true, message: '请输入账号', trigger: 'blur' },
-        { min: 3, max: 20, message: '账号长度在3到20个字符之间', trigger: 'blur' }
-    ],
-    password: [
-        { required: true, message: '请输入密码', trigger: 'blur' },
-        { min: 6, max: 20, message: '密码长度在6到20个字符之间', trigger: 'blur' }
-    ]
+const registerForm = reactive({
+    username: '',
+    email: '',
+    password: '',
+    confirmPassword: '',
+    verification_code: ''
+})
+
+const toggle = (mode: 'login' | 'register') => {
+    isLogin.value = mode === 'login'
 }
 
-const formRef = ref<any>(null)
+const handleSendCode = async () => {
+    if (!registerForm.email) {
+        ElMessage.warning('请输入邮箱')
+        return
+    }
+    if (countdown.value > 0) return
 
-// 登录操作（替换原有 login 实现）
-const login = async () => {
-    formRef.value.validate(async (valid: boolean) => {
-        if (valid) {
-            try {
-                const response = await userApi.login({
-                    username: form.username,
-                    password: form.password
-                })
-                console.log('登录成功:', response)
-                // 处理登录成功逻辑，例如存储 token，跳转页面等
-            } catch (error) {
-                console.error('登录失败:', error)
-                // 处理登录失败逻辑，例如显示错误消息等
+    try {
+        await SendVerificationEmail({
+            email: registerForm.email,
+            purpose: 'registration'
+        })
+        ElMessage.success('验证码已发送')
+        countdown.value = 60
+        timer = setInterval(() => {
+            countdown.value--
+            if (countdown.value <= 0) {
+                clearInterval(timer)
             }
-        } else {
-            console.log('表单验证失败')
-            return false
-        }
-    })
+        }, 1000)
+    } catch (error: any) {
+        ElMessage.error(error.message || '发送失败')
+    }
 }
 
+const handleLogin = async () => {
+    try {
+        await userLogin(loginForm)
+        ElMessage.success('登录成功')
+        router.push('/')
+    } catch (error: any) {
+        ElMessage.error(error.message || '登录失败')
+    }
+}
+
+const handleRegister = async () => {
+    if (registerForm.password !== registerForm.confirmPassword) {
+        ElMessage.warning('两次输入的密码不一致')
+        return
+    }
+    try {
+        await userRegister({
+            username: registerForm.username,
+            password: registerForm.password,
+            email: registerForm.email,
+            verification_code: registerForm.verification_code
+        })
+        ElMessage.success('注册成功，请登录')
+        toggle('login')
+    } catch (error: any) {
+        ElMessage.error(error.message || '注册失败')
+    }
+}
 </script>
 
-<style scoped></style>
+<style scoped lang="sass">
+@use "@/sass/backside/login.sass"
+</style>

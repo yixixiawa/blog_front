@@ -4,13 +4,11 @@ import { alovaInstance } from '@/script/alova'
 // ==================== 邮件接口类型定义 ====================
 export interface SendVerificationParams {
   email: string
-  purpose: 'registration' | 'reset_password' | string
 }
 
 export interface CheckVerificationParams {
   email: string
-  verify_code: string
-  purpose: 'registration' | 'reset_password' | string
+  code: string
 }
 
 // ==================== 邮件 API ====================

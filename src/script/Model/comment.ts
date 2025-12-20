@@ -19,7 +19,7 @@ export interface CreateCommentParams {
 }
 
 export interface UpdateCommentParams {
-  comment_text: string
+  content: string
 }
 
 // ==================== 评论 API ====================

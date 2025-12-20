@@ -1,4 +1,5 @@
 import { userApi, type LoginParams, type RegisterParams, type ChangePasswordParams, type UpdateUserParams } from "../Model/user"
+import { useTokenStore } from "@/script/status/pinia"
 
 // 用户登录
 const userLogin = async (params: LoginParams) => {
@@ -6,7 +7,8 @@ const userLogin = async (params: LoginParams) => {
         const res = await userApi.login(params).send()
         // 保存 token
         if (res.token) {
-            localStorage.setItem('token', res.token)
+            const tokenStore = useTokenStore()
+            tokenStore.setToken(res.token)
         }
         return res
     } catch (error) {
@@ -24,13 +26,13 @@ const userRegister = async (params: RegisterParams) => {
 const userLogout = async () => {
     try {
         await userApi.logout().send()
-        localStorage.removeItem('token')
+        const tokenStore = useTokenStore()
+        tokenStore.clearToken()
     } catch (error) {
         console.error('Logout failed:', error)
         throw error
     }
 }
-
 // 修改密码
 const changePassword = async (params: ChangePasswordParams) => {
     return userApi.changePassword(params).send()
@@ -46,11 +48,23 @@ const updateUserInfo = async (id: number, data: UpdateUserParams) => {
     return userApi.updateProfile(id, data).send()
 }
 
-export { 
-    userLogin, 
-    userRegister, 
-    userLogout, 
-    changePassword, 
-    getUserInfo, 
-    updateUserInfo 
+// 删除用户
+const deleteUser = async (id: number) => {
+    return userApi.deleteUser(id).send()
+}
+
+// 获取用户列表
+const getUserList = async (params?: { page?: number; page_size?: number }) => {
+    return userApi.listUsers(params).send()
+}
+
+export {
+    userLogin,
+    userRegister,
+    userLogout,
+    changePassword,
+    getUserInfo,
+    updateUserInfo,
+    deleteUser,
+    getUserList
 }

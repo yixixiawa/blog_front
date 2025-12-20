@@ -6,7 +6,7 @@
                 <img src="/src/bgimage/avatar/blogimg.jpg" alt="Avatar" />
             </div>
             <h3 class="name">yixixiawa</h3>
-            <p class="bio">热爱编程 | 前端开发者</p>
+            <p class="bio">一只大学牲</p>
             <div class="stats">
                 <div class="stat-item">
                     <span class="stat-value">{{ articleCount }}</span>
@@ -26,11 +26,12 @@
                 <el-tag
                     v-for="tag in tags"
                     :key="tag.id"
-                    :type="selectedTag === tag.id ? 'primary' : ''"
+                    :type="selectedTag === tag.id ? 'primary' : 'info'"
+                    :effect="selectedTag === tag.id ? 'dark' : 'plain'"
                     class="tag-item"
                     @click="selectTag(tag.id)"
-                    effect="plain"
                     :size="getTagSize(tag.count)"
+                    style="cursor: pointer; margin: 4px;"
                 >
                     {{ tag.name }} ({{ tag.count }})
                 </el-tag>
@@ -129,9 +130,9 @@ const fetchTags = async () => {
         const tagList = Array.isArray(res) ? res : (res as any).list || []
         
         tags.value = tagList.map((t: any) => ({
-            id: t.id,
-            name: t.name || t.tag_name,
-            count: t.contentCount || t.content_count || 0 // 假设后端返回了文章计数，如果没有则为0
+            id: t.id || t.ID || t.Id || t.tag_id,
+            name: t.name || t.tag_name || t.Name || t.TagName,
+            count: t.contentCount || t.content_count || t.ContentCount || t.Count || t.article_count || 0
         }))
     } catch (error) {
         console.error('Failed to fetch tags:', error)
@@ -142,7 +143,7 @@ const fetchTags = async () => {
 const fetchRecentArticles = async () => {
     try {
         // 获取第一页，按时间倒序（假设后端默认倒序或支持排序参数）
-        const res = await contentApi.listContents({ page: 1, pageSize: 5 }).send()
+        const res = await contentApi.listContents({ page: 1, page_size: 5 }).send()
         const data = (res as any).data || (res as any).Data || res
         const list = Array.isArray(data) ? data : data.list || []
         

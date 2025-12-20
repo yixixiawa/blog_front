@@ -18,17 +18,22 @@ export interface Content {
 export interface CreateContentParams {
   title: string
   content: string
-  tags?: number[]
+  brief_introduction?: string
+  cover_image?: string
+  status?: 'draft' | 'published' | 'archived'
 }
 
 export interface UpdateContentParams {
   title?: string
   content?: string
+  brief_introduction?: string
+  cover_image?: string
+  status?: 'draft' | 'published' | 'archived'
 }
 
 export interface ListContentsParams {
   page?: number
-  pageSize?: number
+  page_size?: number
   tagId?: number
   keyword?: string
 }

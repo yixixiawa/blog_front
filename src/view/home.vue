@@ -1,5 +1,6 @@
 <template>
     <div class="home-page" :class="{ 'dark-mode': isDark }">
+        <Dotbgb class="home-bg" style="background: transparent !important;" />
         <!-- Header -->
         <BlogHeader @tag-selected="handleTagSelected" />
         

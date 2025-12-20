@@ -73,13 +73,7 @@ const isMobile = ref(false)
 const isDark = ref(false)
 const activeCollapse = ref<string[]>([])
 const selectedTag = ref<number | null>(null)
-const tags = ref<Tag[]>([
-    { id: 1, name: 'Vue' },
-    { id: 2, name: 'TypeScript' },
-    { id: 3, name: 'Element Plus' },
-    { id: 4, name: '前端开发' },
-    { id: 5, name: 'CSS' }
-])
+const tags = ref<Tag[]>([])
 
 // 检测屏幕宽度
 const checkScreenSize = () => {

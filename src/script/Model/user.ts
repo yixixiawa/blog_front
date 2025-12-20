@@ -4,6 +4,7 @@ export interface RegisterParams {
   username: string
   password: string
   email: string
+  avatar?: string
 }
 
 export interface LoginParams {
@@ -40,8 +41,8 @@ export interface UpdateUserParams {
 }
 
 export interface ChangePasswordParams {
-  oldPassword: string
-  newPassword: string
+  old_password: string
+  new_password: string
 }
 
 export const userApi = {
@@ -78,5 +79,12 @@ export const userApi = {
   // 删除用户
   deleteUser: (id: number) => {
     return alovaInstance.Delete(`/user/${id}`)
+  },
+
+  // 获取用户列表（需要认证）
+  listUsers: (params?: { page?: number; page_size?: number }) => {
+    return alovaInstance.Get<{ list: UserInfo[]; total: number }>('/user/list', {
+      params
+    })
   }
 }

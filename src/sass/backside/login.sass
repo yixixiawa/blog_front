@@ -1,0 +1,300 @@
+body
+    margin: 0
+    padding: 0
+    min-height: 100vh
+    font-family: sans-serif
+    -webkit-tap-highlight-color: rgba(0, 0, 0, 0)
+
+.hero
+    min-height: 100vh
+    width: 100%
+    background: #1b1b1b
+    position: absolute
+    top: 0
+    left: 0
+    transition: background 0.5s ease
+
+div
+    box-sizing: border-box
+
+/*main box*/
+.main-box
+    width: 320px
+    min-height: 480px
+    height: auto
+    position: relative
+    margin: 6% auto
+    background: #1b1b1b
+    display: flex
+    justify-content: center
+    align-items: center
+    overflow: hidden
+    padding-bottom: 20px
+    transition: background 0.5s ease
+
+.sp
+    position: absolute
+    transition: 0.5s
+
+.sp-t
+    top: 0
+    right: 0
+    width: 200px
+    height: 2px
+    background: linear-gradient(to left, transparent, #57AAB4, #57AAB4)
+    animation: anim2 2s linear infinite
+    transform: translateY(-300%)
+    animation-delay: 0.8s
+
+.sp-r
+    bottom: 0
+    right: 0
+    width: 2px
+    height: 200px
+    background: linear-gradient(to top, transparent, #57AAB4, #57AAB4)
+    animation: anim1 2s linear infinite
+    animation-delay: 0s
+
+.sp-b
+    right: 0
+    bottom: 0
+    width: 200px
+    height: 2px
+    background: linear-gradient(to left, transparent, #57AAB4, #57AAB4)
+    animation: anim2 2s linear infinite
+
+.sp-l
+    left: 0
+    top: 0
+    width: 2px
+    height: 200px
+    background: linear-gradient(to top, transparent, #57AAB4, #57AAB4)
+    animation: anim1 2s linear infinite
+    animation-delay: 1s
+    transform: translateX(-300%)
+
+@keyframes anim1
+    0%
+        transform: translateY(300%)
+    100%
+        transform: translateY(-300%)
+
+@keyframes anim2
+    0%
+        transform: translateX(300%)
+    100%
+        transform: translateX(-300%)
+
+/*main box end*/
+
+.form-box
+    width: 316px
+    min-height: 476px
+    height: auto
+    position: relative
+    background: transparent
+    backdrop-filter: blur(5px)
+    padding: 5px
+    overflow: hidden
+    z-index: 5
+    padding-bottom: 20px
+    transition: background 0.5s ease, color 0.5s ease
+
+#after
+    width: 50%
+    height: 100%
+    content: ""
+    position: absolute
+    top: 0
+    left: 50%
+    background: #2d2e30
+    z-index: -1
+    transition: background 0.5s ease, backdrop-filter 0.5s ease
+
+.button-box
+    width: 220px
+    margin: 35px auto 30px auto
+    position: relative
+    border-radius: 30px
+    display: flex
+    justify-content: space-around
+    animation: animBTN 5s linear infinite
+
+@keyframes animBTN
+    0%
+        box-shadow: 0 0 10px 9px rgba(3, 169, 244, 0.3)
+    33%
+        box-shadow: 0 0 10px 9px rgba(244, 65, 165, 0.3)
+    66.9%
+        box-shadow: 0 0 10px 9px rgba(255, 235, 59, 0.3)
+    100%
+        box-shadow: 0 0 10px 9px rgba(3, 169, 244, 0.3)
+
+.toggle-btn
+    padding: 10px 30px
+    cursor: pointer
+    background: transparent
+    border: 0
+    font-size: 14px
+    font-weight: bold
+    color: rgb(234, 234, 235)
+    outline: none
+    position: relative
+    transition: color 0.5s ease
+    z-index: 1
+
+#btn
+    position: absolute
+    top: 0
+    left: 0
+    width: 110px
+    height: 100%
+    background: linear-gradient(to left, #57AAB4, #57AAB4)
+    border-radius: 30px
+    transition: 0.5s
+
+.forms-container
+    display: flex
+    width: 200%
+    transition: transform 0.5s ease
+    align-items: flex-start
+
+.input-group
+    width: 50%
+    display: flex
+    flex-wrap: wrap
+    justify-content: center
+    padding: 0 30px
+    transition: 0.5s
+    box-sizing: border-box
+
+.input-field
+    width: 100%
+    padding: 10px 5px
+    margin: 10px 0
+    border-top: 0
+    border-left: 0
+    border-right: 0
+    border-bottom: 2px solid #57AAB4
+    outline: none
+    background: transparent
+    color: rgb(234, 234, 235)
+    font-size: 15px
+    transition: color 0.5s ease, border-color 0.5s ease
+
+    &:focus
+        border-bottom: 2px solid transparent
+        animation: animINP 5s linear infinite, animBTN 5s linear infinite
+
+.submit-btn
+    width: 85%
+    padding: 10px 30px
+    cursor: pointer
+    display: block
+    margin: 30px auto 0 auto
+    background: linear-gradient(to right, #03a9f4, #57AAB4, #03a9f4)
+    border: 0
+    outline: none
+    border-radius: 30px
+    position: relative
+    z-index: 5
+    box-sizing: border-box
+    color: #fff
+    font-weight: bold
+    font-size: 15px
+    transition: 0.5s
+
+    &:hover
+        background: #57AAB4
+        color: #fff
+        border-radius: 30px
+        box-shadow: 0 0 5px #57AAB4, 0 0 25px #57AAB4, 0 0 50px #57AAB4, 0 0 100px #03e9f4
+
+.verify-box
+    width: 100%
+    display: flex
+    align-items: center
+    gap: 10px
+
+.send-btn
+    padding: 8px 15px
+    cursor: pointer
+    background: transparent
+    border: 1px solid #57AAB4
+    color: #57AAB4
+    border-radius: 20px
+    font-size: 12px
+    transition: 0.3s
+    white-space: nowrap
+    height: 36px
+    margin-top: 10px
+
+    &:hover:not(:disabled)
+        background: #57AAB4
+        color: #fff
+        box-shadow: 0 0 5px #57AAB4
+
+    &:disabled
+        border-color: #666
+        color: #666
+        cursor: not-allowed
+
+@keyframes a
+    0%
+        background-position: 0%
+    100%
+        background-position: 400%
+
+
+.theme-switch
+    position: absolute
+    top: 20px
+    right: 20px
+    cursor: pointer
+    z-index: 100
+    padding: 10px
+    border-radius: 50%
+    background: rgba(255, 255, 255, 0.1)
+    backdrop-filter: blur(5px)
+    transition: 0.3s
+    display: flex
+    align-items: center
+    justify-content: center
+
+    &:hover
+        background: rgba(255, 255, 255, 0.2)
+        transform: scale(1.1)
+
+@mixin theme-styles($hero-bg, $main-box-bg, $form-box-bg, $text-color, $after-bg, $after-filter, $input-color, $toggle-color)
+    .hero
+        background: $hero-bg
+    
+    .main-box
+        background: $main-box-bg
+    
+    .form-box
+        background: $form-box-bg
+        color: $text-color
+    
+    #after
+        background: $after-bg
+        backdrop-filter: $after-filter
+        -webkit-backdrop-filter: $after-filter
+    
+    .input-field
+        color: $input-color
+        
+    .toggle-btn
+        color: $toggle-color
+
+.light-theme
+    @include theme-styles(rgba(255, 255, 255, 0.8), rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.1), #333, rgba(255, 255, 255, 0.5), blur(10px), #333, #666)
+    
+    .input-field
+        border-bottom-color: #57AAB4
+        
+    #btn
+        background: linear-gradient(to left, #57AAB4, #57AAB4)
+
+.dark-theme
+    @include theme-styles(#1b1b1b, #1b1b1b, rgba(37, 37, 37, 0.5), rgb(234, 234, 235), #2d2e30, none, rgb(234, 234, 235), rgb(234, 234, 235))

@@ -49,8 +49,8 @@ async function RemoveContentTag(id: number, tagId: number) {
     return contentApi.removeContentTag(id, tagId).send()
 }
 
-export { 
-    GetContentData, 
+export {
+    GetContentData,
     GetContentById,
     CreateContent,
     UpdateContent,
