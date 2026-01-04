@@ -4,6 +4,7 @@ import { alovaInstance } from '@/script/alova'
 // ==================== 邮件接口类型定义 ====================
 export interface SendVerificationParams {
   email: string
+  purpose?: string
 }
 
 export interface CheckVerificationParams {

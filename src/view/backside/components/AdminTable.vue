@@ -1,5 +1,5 @@
 <template>
-  <div class="admin-table-container" v-loading="loading">
+  <div class="admin-table-container" v-loading="loading || false">
     <table class="admin-table">
       <thead>
         <tr>

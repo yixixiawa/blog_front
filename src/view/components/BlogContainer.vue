@@ -86,7 +86,7 @@ const fetchData = async (page: number, isAppend: boolean) => {
     if (loading.value) return
     loading.value = true
     try {
-        const res = await contentApi.listContents({ page, pageSize: pageSize.value }).send()
+        const res = await contentApi.listContents({ page, page_size: pageSize.value }).send()
         const payloadAny: any = res ?? {}
         const inner = payloadAny.Data ?? payloadAny.data ?? payloadAny
 

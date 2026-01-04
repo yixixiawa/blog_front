@@ -4,7 +4,7 @@ import VueHook from 'alova/vue'
 import { ElMessage } from 'element-plus'
 
 // API 基础地址 - 从环境变量获取，如果没有则使用默认值
-const BASE_URL = 'http://127.0.0.1:18800'
+const BASE_URL = 'http://localhost:18800'
 
 // 创建 alova 实例
 export const alovaInstance = createAlova({

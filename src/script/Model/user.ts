@@ -4,6 +4,7 @@ export interface RegisterParams {
   username: string
   password: string
   email: string
+  verification_code?: string
   avatar?: string
 }
 

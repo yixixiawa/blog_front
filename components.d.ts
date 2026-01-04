@@ -8,7 +8,6 @@ export {}
 /* prettier-ignore */
 declare module 'vue' {
   export interface GlobalComponents {
-    Admin: typeof import('./src/view/backside/admin.vue')['default']
     AdminHeader: typeof import('./src/view/backside/components/AdminHeader.vue')['default']
     AdminSidebar: typeof import('./src/view/backside/components/AdminSidebar.vue')['default']
     AdminTable: typeof import('./src/view/backside/components/AdminTable.vue')['default']
@@ -21,34 +20,14 @@ declare module 'vue' {
     BlogHeader: typeof import('./src/view/components/BlogHeader.vue')['default']
     Content_card: typeof import('./src/view/components/content_card.vue')['default']
     Detail: typeof import('./src/view/second_router/detail.vue')['default']
-    Dot: typeof import('./src/view/components/dot.vue')['default']
     Dotbgb: typeof import('./src/view/components/dotbgb.vue')['default']
-    ElAvatar: typeof import('element-plus/es')['ElAvatar']
     ElButton: typeof import('element-plus/es')['ElButton']
-    ElButtonGroup: typeof import('element-plus/es')['ElButtonGroup']
     ElCollapse: typeof import('element-plus/es')['ElCollapse']
     ElCollapseItem: typeof import('element-plus/es')['ElCollapseItem']
-    ElContainer: typeof import('element-plus/es')['ElContainer']
-    ElDialog: typeof import('element-plus/es')['ElDialog']
-    ElDrawer: typeof import('element-plus/es')['ElDrawer']
-    ElDropdown: typeof import('element-plus/es')['ElDropdown']
-    ElDropdownItem: typeof import('element-plus/es')['ElDropdownItem']
-    ElDropdownMenu: typeof import('element-plus/es')['ElDropdownMenu']
     ElEmpty: typeof import('element-plus/es')['ElEmpty']
-    ElForm: typeof import('element-plus/es')['ElForm']
-    ElFormItem: typeof import('element-plus/es')['ElFormItem']
-    ElHeader: typeof import('element-plus/es')['ElHeader']
     ElIcon: typeof import('element-plus/es')['ElIcon']
-    ElInput: typeof import('element-plus/es')['ElInput']
-    ElLink: typeof import('element-plus/es')['ElLink']
-    ElMain: typeof import('element-plus/es')['ElMain']
-    ElMenu: typeof import('element-plus/es')['ElMenu']
-    ElMenuItem: typeof import('element-plus/es')['ElMenuItem']
-    ElOption: typeof import('element-plus/es')['ElOption']
-    ElSelect: typeof import('element-plus/es')['ElSelect']
     ElSkeleton: typeof import('element-plus/es')['ElSkeleton']
     ElTag: typeof import('element-plus/es')['ElTag']
-    File_manager: typeof import('./src/view/backside/file_manager.vue')['default']
     Imgmanage: typeof import('./src/view/backside/components/imgmanage.vue')['default']
     Introduce_card: typeof import('./src/view/components/introduce_card.vue')['default']
     Login: typeof import('./src/view/backside/login.vue')['default']
@@ -59,8 +38,5 @@ declare module 'vue' {
     Tagmanage: typeof import('./src/view/backside/components/tagmanage.vue')['default']
     Testingpage: typeof import('./src/view/components/testingpage.vue')['default']
     Usermanager: typeof import('./src/view/backside/components/usermanager.vue')['default']
-  }
-  export interface ComponentCustomProperties {
-    vLoading: typeof import('element-plus/es')['ElLoadingDirective']
   }
 }
