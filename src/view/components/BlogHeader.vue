@@ -57,6 +57,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
 import { Fold, Moon, Sunny } from '@element-plus/icons-vue'
+import { GetAllTag } from '@/script/function/tag'
 
 interface Tag {
     id: number
@@ -74,6 +75,21 @@ const isDark = ref(false)
 const activeCollapse = ref<string[]>([])
 const selectedTag = ref<number | null>(null)
 const tags = ref<Tag[]>([])
+
+// 获取所有标签
+const fetchTags = async () => {
+    try {
+        const res = await GetAllTag()
+        if (Array.isArray(res)) {
+            tags.value = res.map((t: any) => ({
+                id: t.tag_id,
+                name: t.tag_name
+            }))
+        }
+    } catch (error) {
+        console.error('Failed to fetch tags:', error)
+    }
+}
 
 // 检测屏幕宽度
 const checkScreenSize = () => {
@@ -133,6 +149,7 @@ const selectTag = (tagId: number) => {
 onMounted(() => {
     checkScreenSize()
     initTheme()
+    fetchTags() // Add this
     window.addEventListener('resize', checkScreenSize)
 })
 

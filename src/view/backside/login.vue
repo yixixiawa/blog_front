@@ -25,17 +25,6 @@
                         @click="toggle('register')"
                     >注册</button>
                 </div>
-                <!-- <div class="social-icons">
-                    <a class="icon-link" href="#">
-                        <i class="fab fa-facebook cont-icon"></i>
-                    </a>
-                    <a class="icon-link" href="#">
-                        <i class="fab fa-instagram cont-icon"></i>
-                    </a>
-                    <a class="icon-link" href="#">
-                        <i class="fab fa-github cont-icon"></i>
-                    </a>
-                </div> -->
                 
                 <div class="forms-container" :style="{ transform: isLogin ? 'translateX(0)' : 'translateX(-50%)' }">
                     <!-- Login Form -->
@@ -139,7 +128,7 @@ const handleLogin = async () => {
     try {
         await userLogin(loginForm)
         ElMessage.success('登录成功')
-        router.push('/')
+        router.push('/backside')
     } catch (error: any) {
         ElMessage.error(error.message || '登录失败')
     }

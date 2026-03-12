@@ -124,7 +124,7 @@ const handleSave = async () => {
         })
         ElMessage.success('保存成功')
         dialogVisible.value = false
-        handleSearch() // Reload current user
+        loadData() // Reload data after save
     } catch (error) {
         console.error('Save failed:', error)
         ElMessage.error('保存失败')

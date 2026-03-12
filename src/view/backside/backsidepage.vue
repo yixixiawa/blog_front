@@ -13,4 +13,7 @@ import AdminHeader from './components/AdminHeader.vue'
     min-height: 100vh
     background: #1a1a1a
     color: #fff
+
+.content-container
+    padding: 20px
 </style>

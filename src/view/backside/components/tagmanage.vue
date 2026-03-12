@@ -133,7 +133,7 @@ const handleSave = async () => {
             ElMessage.success('创建成功')
         }
         dialogVisible.value = false
-        loadData()
+        loadData() // Reload data after save
     } catch (error) {
         console.error('Save failed:', error)
         ElMessage.error('保存失败')

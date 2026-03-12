@@ -55,7 +55,7 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
-import { marked } from 'marked'
+import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js'
 import 'highlight.js/styles/atom-one-dark.css'
 import { User, Calendar, View, ArrowLeft } from '@element-plus/icons-vue'
@@ -69,11 +69,22 @@ const article = ref<Content | null>(null)
 const loading = ref(true)
 const isDark = ref(false)
 
-// 配置 marked
-marked.setOptions({
+// 配置 markdown-it
+const md = new MarkdownIt({
     breaks: true,
-    gfm: true
+    html: true
 })
+
+md.options.highlight = (str, lang) => {
+    if (lang && hljs.getLanguage(lang)) {
+        try {
+            return '<pre class="hljs"><code>' +
+                   hljs.highlight(str, { language: lang, ignoreIllegals: true }).value +
+                   '</code></pre>';
+        } catch (__) {}
+    }
+    return '<pre class="hljs"><code>' + md.utils.escapeHtml(str) + '</code></pre>';
+}
 
 // 返回上一页
 const goBack = () => {
@@ -85,7 +96,7 @@ const renderedContent = computed(() => {
     if (!article.value?.content) return ''
     // 处理可能存在的转义换行符
     const content = article.value.content.replace(/\\n/g, '\n')
-    return marked(content)
+    return md.render(content)
 })
 
 // 格式化日期
@@ -156,6 +167,6 @@ onUnmounted(() => {
 })
 </script>
 
-<style scoped lang="sass">
+<style lang="sass">
 @use "@/sass/components/detail.sass"
 </style>

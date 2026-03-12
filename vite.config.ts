@@ -78,7 +78,7 @@ export default defineConfig({
 
   server: {
     host: '0.0.0.0',
-    port: 23357,
+    port: 5176,
     allowedHosts: ['yixixiawa.top', 'localhost'],
     cors: true,
     // 移除代理配置，让前端直接请求后端

@@ -25,6 +25,8 @@
             class="custom-dialog"
             :top="isMobile ? '0' : '5vh'"
             destroy-on-close
+            :close-on-click-modal="false"
+            :close-on-press-escape="false"
         >
             <el-form :model="editForm" :rules="rules" ref="formRef" label-width="80px" class="article-form">
                 <el-form-item label="标题" prop="title">
@@ -307,7 +309,7 @@ const handleSave = async () => {
                 }
 
                 dialogVisible.value = false
-                loadData()
+                loadData() // Reload data after save
             } catch (error) {
                 console.error('Save failed:', error)
                 ElMessage.error('保存失败')

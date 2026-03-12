@@ -72,7 +72,7 @@ const handleFileChange = async (event: Event) => {
             loading.value = true
             await UploadImg(file)
             ElMessage.success('上传成功')
-            loadData()
+            loadData() // Reload data after upload
         } catch (error) {
             console.error('Upload failed:', error)
             ElMessage.error('上传失败')
