@@ -8,44 +8,30 @@
 
             <div class="header-actions">
                 <!-- 主题切换按钮 -->
-                <el-button 
-                    circle 
-                    class="theme-toggle-btn"
-                    @click="toggleTheme"
-                >
-                    <el-icon v-if="isDark"><Moon /></el-icon>
-                    <el-icon v-else><Sunny /></el-icon>
+                <el-button circle class="theme-toggle-btn" @click="toggleTheme">
+                    <el-icon v-if="isDark">
+                        <Moon />
+                    </el-icon>
+                    <el-icon v-else>
+                        <Sunny />
+                    </el-icon>
                 </el-button>
 
-                <!-- 移动端标签折叠按钮 -->
-                <div class="mobile-tag-toggle">
-                    <el-button 
-                        :icon="Fold" 
-                        circle 
-                        @click="toggleMobileTags"
-                        class="toggle-btn"
-                    />
-                </div>
+                <el-button @click="gotologin()">
+                    <el-icon> 
+                        <user />
+                    </el-icon>
+                </el-button>
             </div>
         </div>
 
         <!-- 移动端标签折叠面板 -->
-        <el-collapse 
-            v-model="activeCollapse" 
-            class="mobile-tags-collapse"
-            v-show="isMobile"
-        >
+        <el-collapse v-model="activeCollapse" class="mobile-tags-collapse" v-show="isMobile">
             <el-collapse-item name="tags">
 
                 <div class="mobile-tags-content">
-                    <el-tag
-                        v-for="tag in tags"
-                        :key="tag.id"
-                        :type="selectedTag === tag.id ? 'primary' : 'info'"
-                        class="tag-item"
-                        @click="selectTag(tag.id)"
-                        effect="plain"
-                    >
+                    <el-tag v-for="tag in tags" :key="tag.id" :type="selectedTag === tag.id ? 'primary' : 'info'"
+                        class="tag-item" @click="selectTag(tag.id)" effect="plain">
                         {{ tag.name }}
                     </el-tag>
                 </div>
@@ -56,8 +42,8 @@
 
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from 'vue'
-import { Fold, Moon, Sunny } from '@element-plus/icons-vue'
 import { GetAllTag } from '@/script/function/tag'
+import router from '@/script/tools/router';
 
 interface Tag {
     id: number
@@ -91,6 +77,10 @@ const fetchTags = async () => {
     }
 }
 
+const gotologin = () => {
+    router.push('/login')
+}
+
 // 检测屏幕宽度
 const checkScreenSize = () => {
     isMobile.value = window.innerWidth < 768
@@ -112,7 +102,7 @@ const toggleTheme = () => {
 const initTheme = () => {
     const savedTheme = localStorage.getItem('theme')
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches
-    
+
     console.log('Initializing theme. Saved:', savedTheme, 'Prefers dark:', prefersDark)
 
     if (savedTheme === 'dark' || (!savedTheme && prefersDark)) {

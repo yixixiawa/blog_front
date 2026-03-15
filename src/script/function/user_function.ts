@@ -9,6 +9,8 @@ const userLogin = async (params: LoginParams) => {
         if (res.token) {
             const tokenStore = useTokenStore()
             tokenStore.setToken(res.token)
+            // 保存管理员状态
+            tokenStore.setAdmin(res.user?.is_admin === true)
         }
         return res
     } catch (error) {
@@ -20,6 +22,11 @@ const userLogin = async (params: LoginParams) => {
 // 用户注册
 const userRegister = async (params: RegisterParams) => {
     return userApi.register(params).send()
+}
+
+// 用户第三方注册
+const userOAuth = async (provider: string) => {
+    return userApi.oauth(provider).send()
 }
 
 // 用户登出

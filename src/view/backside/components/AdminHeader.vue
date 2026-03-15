@@ -15,23 +15,17 @@
           <el-icon><Menu /></el-icon>
         </el-button>
         
-        <!-- 桌面端导航按钮 -->
+        <!-- 桌面端导航按钮 - 动态生成 -->
         <div v-if="!isMobile" class="nav-buttons">
-          <el-button type="text" @click="router.push('/backside/articlemanage')" class="nav-button"
-            :class="{ active: isActive('articlemanage') }">
-            文章管理
-          </el-button>
-          <el-button type="text" @click="router.push('/backside/tagmanage')" class="nav-button"
-            :class="{ active: isActive('tagmanage') }">
-            标签管理
-          </el-button>
-          <el-button type="text" @click="router.push('/backside/imgmanage')" class="nav-button"
-            :class="{ active: isActive('imgmanage') }">
-            图片管理
-          </el-button>
-          <el-button type="text" @click="router.push('/backside/usermanager')" class="nav-button"
-            :class="{ active: isActive('usermanager') }">
-            用户管理
+          <el-button 
+            v-for="item in navItems"
+            :key="item.name"
+            type="text" 
+            @click="router.push(item.path)" 
+            class="nav-button"
+            :class="{ active: isActive(item.name) }"
+          >
+            {{ item.label }}
           </el-button>
         </div>
       </div>
@@ -65,21 +59,15 @@
           class="mobile-nav-menu"
           @select="handleMobileMenuSelect"
         >
-          <el-menu-item index="/backside/articlemanage">
-            <el-icon><Document /></el-icon>
-            <span>文章管理</span>
-          </el-menu-item>
-          <el-menu-item index="/backside/tagmanage">
-            <el-icon><Collection /></el-icon>
-            <span>标签管理</span>
-          </el-menu-item>
-          <el-menu-item index="/backside/imgmanage">
-            <el-icon><Picture /></el-icon>
-            <span>图片管理</span>
-          </el-menu-item>
-          <el-menu-item index="/backside/usermanager">
-            <el-icon><User /></el-icon>
-            <span>用户管理</span>
+          <el-menu-item 
+            v-for="item in navItems"
+            :key="item.name"
+            :index="item.path"
+          >
+            <el-icon v-if="getIconComponent(item.icon)">
+              <component :is="getIconComponent(item.icon)" />
+            </el-icon>
+            <span>{{ item.label }}</span>
           </el-menu-item>
         </el-menu>
       </div>
@@ -96,7 +84,13 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { userLogout, getUserInfo } from '@/script/function/user_function'
 import { ElMessage } from 'element-plus'
-import { Menu, Document, Collection, Picture, User } from '@element-plus/icons-vue'
+import { 
+  Menu, 
+  Document, 
+  Collection, 
+  Picture, 
+  User 
+} from '@element-plus/icons-vue'
 
 const router = useRouter()
 const route = useRoute()
@@ -106,8 +100,21 @@ const showMobileMenu = ref(false)
 const username = ref('')
 const avatar = ref('')
 const currentUserId = ref(1) // TODO: Get from store/token
+const navItems = ref<ReturnType<typeof getBacksideNavItems>>([])
 
 const currentRoutePath = computed(() => route.path)
+
+// 图标名称到组件的映射
+const iconMap: Record<string, any> = {
+  Document,
+  Collection,
+  Picture,
+  User,
+}
+
+const getIconComponent = (iconName: string) => {
+  return iconMap[iconName] || null
+}
 
 const checkMobile = () => {
   isMobile.value = window.innerWidth < 768
@@ -136,7 +143,7 @@ const handleLogout = async () => {
   try {
     await userLogout()
     ElMessage.success('已退出登录')
-    router.push('/backside/login')
+    router.push('/login')
   } catch (error) {
     console.error('Logout failed:', error)
     ElMessage.error('退出失败')
@@ -147,6 +154,9 @@ onMounted(() => {
   checkMobile()
   window.addEventListener('resize', checkMobile)
   fetchUserInfo()
+  
+  // 加载动态导航项
+  navItems.value = getBacksideNavItems()
 })
 
 onUnmounted(() => {

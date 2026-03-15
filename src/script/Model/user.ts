@@ -22,6 +22,7 @@ export interface UserInfo {
   id: number
   username: string
   email: string
+  is_admin?: boolean
   avatar?: string
   nickname?: string
   bio?: string
@@ -46,12 +47,37 @@ export interface ChangePasswordParams {
   new_password: string
 }
 
+// OAuth 相关接口
+export interface OAuthPlatform {
+  oauth_id: number
+  platform: string
+  display_name: string
+  icon_url?: string
+  sort_order?: number
+}
+
+export interface OAuthLoginResponse {
+  code: number
+  message: string
+  auth_url?: string
+  error?: string
+}
+
+export interface OAuthCallbackResponse {
+  token: string
+  user: UserInfo
+}
+
 export const userApi = {
   // 用户注册
   register: (data: RegisterParams) => {
     return alovaInstance.Post('/user/register', data)
   },
 
+  // 用户第三方登录
+  oauth: (provider: string) => {
+    return alovaInstance.Get(`/user/oauth/${provider}`)
+  },
   // 用户登录
   login: (data: LoginParams) => {
     return alovaInstance.Post<LoginResponse>('/user/login', data)
@@ -87,5 +113,15 @@ export const userApi = {
     return alovaInstance.Get<{ list: UserInfo[]; total: number }>('/user/list', {
       params
     })
+  },
+
+  // OAuth 获取可用平台列表
+  getOAuthPlatforms: () => {
+    return alovaInstance.Get<{ platforms: OAuthPlatform[] }>('/oauth/platforms')
+  },
+
+  // OAuth 获取授权 URL
+  getOAuthLoginUrl: (platform: string) => {
+    return alovaInstance.Get<OAuthLoginResponse>(`/oauth/login/${platform}`)
   }
 }

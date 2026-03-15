@@ -239,6 +239,42 @@ div
         color: #666
         cursor: not-allowed
 
+// OAuth 按钮组样式
+.oauth-buttons
+    display: flex
+    justify-content: center
+    gap: 12px
+    margin: 15px 0
+    flex-wrap: wrap
+
+.oauth-btn
+    width: 40px
+    height: 40px
+    border-radius: 50%
+    border: 2px solid #57AAB4
+    background: transparent
+    cursor: pointer
+    display: flex
+    align-items: center
+    justify-content: center
+    transition: all 0.3s ease
+    padding: 0
+
+    &:hover
+        background: #57AAB4
+        box-shadow: 0 0 5px #57AAB4, 0 0 15px #57AAB4
+        transform: scale(1.1)
+
+    .oauth-icon
+        width: 24px
+        height: 24px
+        object-fit: contain
+
+    span
+        color: #57AAB4
+        font-size: 12px
+        font-weight: bold
+
 @keyframes a
     0%
         background-position: 0%
