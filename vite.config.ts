@@ -50,6 +50,7 @@ export default defineConfig({
   build: {
     outDir: 'dist',
     assetsDir: 'assets',
+    sourcemap: false,
     // 使用新的 rollup 配置方式
     rollupOptions: {
       output: {
@@ -78,7 +79,7 @@ export default defineConfig({
 
   server: {
     host: '0.0.0.0',
-    port: 5176,
+    port: 23357,
     allowedHosts: ['yixixiawa.top', 'localhost'],
     cors: true,
     // 移除代理配置，让前端直接请求后端

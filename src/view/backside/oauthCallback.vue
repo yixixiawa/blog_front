@@ -16,6 +16,8 @@ import { useTokenStore } from '@/script/status/pinia'
 import { ElMessage } from 'element-plus'
 import { Loading } from '@element-plus/icons-vue'
 
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:18800'
+
 const router = useRouter()
 const route = useRoute()
 const tokenStore = useTokenStore()
@@ -44,7 +46,7 @@ onMounted(async () => {
 
         // 调用后端回调接口进行 token 交换
         const response = await fetch(
-            `/oauth/callback/${platform}?code=${code}&state=${state}`,
+            `${API_BASE_URL}/oauth/callback/${platform}?code=${code}&state=${state}`,
             { 
                 method: 'GET',
                 credentials: 'include',

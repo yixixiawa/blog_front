@@ -46,8 +46,7 @@ const loadData = async () => {
     loading.value = true
     try {
         const res = await GetImgList()
-        // 转换图片列表格式以适应表格
-        allData.value = res.map((url: string) => ({ url, filename: url.split('/').pop() }))
+        allData.value = res
     } catch (error) {
         console.error('Load data failed:', error)
         ElMessage.error('加载数据失败')

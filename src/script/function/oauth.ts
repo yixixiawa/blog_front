@@ -1,6 +1,9 @@
 import { userApi, type OAuthPlatform, type OAuthLoginResponse } from "@/script/Model/user"
 import { useTokenStore } from "@/script/status/pinia"
+import { alovaInstance } from "@/script/alova"
 import { ElMessage } from "element-plus"
+
+const API_BASE_URL = import.meta.env.VITE_API_BASE_URL || 'http://localhost:18800'
 
 /**
  * 获取所有可用的 OAuth 平台列表
@@ -46,7 +49,7 @@ export const handleOAuthCallback = async (platform: string, code: string, state:
     try {
         // 调用后端回调接口（由前端发起）
         const res = await fetch(
-            `/oauth/callback/${platform}?code=${code}&state=${state}`,
+            `${API_BASE_URL}/oauth/callback/${platform}?code=${code}&state=${state}`,
             { method: 'GET', credentials: 'include' }
         )
         
@@ -85,4 +88,71 @@ export const getUrlParams = (): Record<string, string> => {
         params[key] = value
     })
     return params
+}
+
+/**
+ * OAuth 平台管理 API
+ */
+export const oauthApi = {
+    /**
+     * 获取所有 OAuth 平台（管理员）
+     */
+    listPlatforms: async (): Promise<OAuthPlatform[]> => {
+        try {
+            const res = await alovaInstance.Get<{ platforms: OAuthPlatform[] }>('/oauth/platforms/admin').send()
+            return res.platforms || []
+        } catch (error: any) {
+            throw new Error(error.message || '获取平台列表失败')
+        }
+    },
+
+    /**
+     * 创建 OAuth 平台（管理员）
+     */
+    createPlatform: async (data: Partial<OAuthPlatform>): Promise<OAuthPlatform> => {
+        try {
+            const res = await alovaInstance.Post<OAuthPlatform>('/oauth/platforms', data).send()
+            return res
+        } catch (error: any) {
+            throw new Error(error.message || '创建平台失败')
+        }
+    },
+
+    /**
+     * 更新 OAuth 平台（管理员）
+     */
+    updatePlatform: async (id: number, data: Partial<OAuthPlatform>): Promise<OAuthPlatform> => {
+        try {
+            const res = await alovaInstance.Put<OAuthPlatform>(`/oauth/platforms/${id}`, data).send()
+            return res
+        } catch (error: any) {
+            throw new Error(error.message || '更新平台失败')
+        }
+    },
+
+    /**
+     * 删除 OAuth 平台（管理员）
+     */
+    deletePlatform: async (id: number): Promise<void> => {
+        try {
+            await alovaInstance.Delete(`/oauth/platforms/${id}`).send()
+        } catch (error: any) {
+            throw new Error(error.message || '删除平台失败')
+        }
+    },
+
+    /**
+     * 测试 OAuth 平台连接（管理员）
+     */
+    testPlatform: async (id: number): Promise<{ success: boolean; message: string }> => {
+        try {
+            const res = await alovaInstance.Post<{ success: boolean; message: string }>(
+                `/oauth/platforms/${id}/test`,
+                {}
+            ).send()
+            return res
+        } catch (error: any) {
+            throw new Error(error.message || '测试平台连接失败')
+        }
+    },
 }

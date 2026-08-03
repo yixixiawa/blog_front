@@ -1,5 +1,6 @@
 import { userApi, type LoginParams, type RegisterParams, type ChangePasswordParams, type UpdateUserParams } from "../Model/user"
 import { useTokenStore } from "@/script/status/pinia"
+import DOMPurify from 'dompurify'
 
 // 用户登录
 const userLogin = async (params: LoginParams) => {
@@ -21,7 +22,14 @@ const userLogin = async (params: LoginParams) => {
 
 // 用户注册
 const userRegister = async (params: RegisterParams) => {
-    return userApi.register(params).send()
+    return userApi.register({
+        ...params,
+        username: DOMPurify.sanitize(params.username, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] }).trim(),
+        email: DOMPurify.sanitize(params.email, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] }).trim(),
+        verification_code: params.verification_code
+            ? DOMPurify.sanitize(params.verification_code, { ALLOWED_TAGS: [], ALLOWED_ATTR: [] }).trim()
+            : params.verification_code,
+    }).send()
 }
 
 // 用户第三方注册

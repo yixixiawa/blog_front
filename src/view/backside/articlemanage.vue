@@ -133,6 +133,7 @@ import { GetContentData, DeleteContent, UpdateContent, CreateContent, AddContent
 import { GetAllTag } from '@/script/function/tag'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { marked } from 'marked'
+import DOMPurify from 'dompurify'
 
 const tableData = ref<any[]>([])
 const total = ref(0)
@@ -200,7 +201,10 @@ const renderedMarkdown = computed(() => {
         breaks: true,
         gfm: true
     })
-    return marked(editForm.value.content)
+    const rendered = marked(editForm.value.content) as string
+    return DOMPurify.sanitize(rendered, {
+        USE_PROFILES: { html: true },
+    })
 })
 
 const loadData = async () => {

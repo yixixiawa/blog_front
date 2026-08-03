@@ -30,7 +30,7 @@
                         <div class="oauth-buttons">
                             <button 
                                 v-for="platform in oauthPlatforms" 
-                                :key="platform.oauth_id"
+                                :key="platform.id"
                                 type="button"
                                 class="oauth-btn"
                                 :title="`使用 ${platform.display_name} 登录`"
@@ -68,7 +68,6 @@
                             v-model="registerForm.confirmPassword">
                         <input type="submit" class="submit-btn" value="注册">
                     </form>
-
                 </div>
             </div>
             <span class="sp sp-t"></span>

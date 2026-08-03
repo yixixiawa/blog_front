@@ -1,4 +1,5 @@
 import { alovaInstance } from '@/script/alova'
+import type { OAuthPlatform, OAuthLoginResponse } from '@/script/Model/oauth'
 
 export interface RegisterParams {
   username: string
@@ -47,21 +48,8 @@ export interface ChangePasswordParams {
   new_password: string
 }
 
-// OAuth 相关接口
-export interface OAuthPlatform {
-  oauth_id: number
-  platform: string
-  display_name: string
-  icon_url?: string
-  sort_order?: number
-}
-
-export interface OAuthLoginResponse {
-  code: number
-  message: string
-  auth_url?: string
-  error?: string
-}
+// 重新导出 OAuth 类型供其他模块使用
+export type { OAuthPlatform, OAuthLoginResponse }
 
 export interface OAuthCallbackResponse {
   token: string

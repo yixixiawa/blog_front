@@ -57,6 +57,7 @@ import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRoute, useRouter } from 'vue-router'
 import MarkdownIt from 'markdown-it'
 import hljs from 'highlight.js'
+import DOMPurify from 'dompurify'
 import 'highlight.js/styles/atom-one-dark.css'
 import { User, Calendar, View, ArrowLeft } from '@element-plus/icons-vue'
 import BlogHeader from '@/view/components/BlogHeader.vue'
@@ -96,7 +97,9 @@ const renderedContent = computed(() => {
     if (!article.value?.content) return ''
     // 处理可能存在的转义换行符
     const content = article.value.content.replace(/\\n/g, '\n')
-    return md.render(content)
+    return DOMPurify.sanitize(md.render(content), {
+        USE_PROFILES: { html: true },
+    })
 })
 
 // 格式化日期

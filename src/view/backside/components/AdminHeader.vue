@@ -83,6 +83,7 @@
 import { ref, onMounted, onUnmounted, computed } from 'vue'
 import { useRouter, useRoute } from 'vue-router'
 import { userLogout, getUserInfo } from '@/script/function/user_function'
+import { getBacksideNavItems } from '@/script/tools/backsideNav'
 import { ElMessage } from 'element-plus'
 import { 
   Menu, 
