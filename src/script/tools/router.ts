@@ -6,11 +6,8 @@ import OAuthCallback from "@/view/backside/oauthCallback.vue";
 import TestingPage from "@/view/components/testingpage.vue";
 
 const frontPages = import.meta.glob('@/view/*.vue') as Record<string, () => Promise<any>>
-
 const secondPages = import.meta.glob('@/view/second_router/*.vue') as Record<string, () => Promise<any>>
-
 const backsidePages = import.meta.glob('@/view/backside/**/*manage*.vue') as Record<string, () => Promise<any>>
-
 const loginPages = import.meta.glob('@/view/backside/login.vue') as Record<string, () => Promise<any>>
 
 function extractName(globPath: string): string {
@@ -23,6 +20,42 @@ const pathOverrides: Record<string, string> = {
     detail: '/detail/:id',
 }
 
+// ========== 📝 在这里添加你博客的页面标题 ==========
+const titleMap: Record<string, string> = {
+    // 前台页面（根据你的实际页面修改）
+    home: '首页 - 个人博客',
+    about: '关于我',
+    archive: '文章归档',
+    detail: '文章详情',
+    
+    // 后台管理页面
+    articlemanage: '文章管理',
+    tagmanage: '标签管理',
+    imgmanage: '图片管理',
+    usermanager: '用户管理',
+    oauthmanager: '第三方登录管理',
+    
+    // 特殊页面
+    login: '登录',
+    testingpage: '测试页',
+    'oauth-callback': 'OAuth 回调中...',
+}
+
+// 后台菜单配置
+const metaInfo: Record<string, { label: string; icon: string; sortOrder?: number }> = {
+    articlemanage: { label: '文章管理', icon: 'Document', sortOrder: 1 },
+    tagmanage: { label: '标签管理', icon: 'Collection', sortOrder: 2 },
+    imgmanage: { label: '图片管理', icon: 'Picture', sortOrder: 3 },
+    usermanager: { label: '用户管理', icon: 'User', sortOrder: 4 },
+    oauthmanager: { label: '第三方登录', icon: 'Share', sortOrder: 5 },
+}
+
+function getPageTitle(routeName: string | symbol | undefined): string {
+    if (!routeName) return '个人博客'
+    const name = String(routeName)
+    return titleMap[name] || name
+}
+
 function buildFrontRoutes(): RouteRecordRaw[] {
     const routes: RouteRecordRaw[] = []
 
@@ -32,6 +65,7 @@ function buildFrontRoutes(): RouteRecordRaw[] {
             path: pathOverrides[name] ?? `/${name}`,
             name,
             component: loader,
+            meta: { title: getPageTitle(name) }
         })
     }
 
@@ -41,6 +75,7 @@ function buildFrontRoutes(): RouteRecordRaw[] {
             path: pathOverrides[name] ?? `/${name}`,
             name,
             component: loader,
+            meta: { title: getPageTitle(name) }
         })
     }
 
@@ -50,33 +85,29 @@ function buildFrontRoutes(): RouteRecordRaw[] {
 function buildBacksideRoutes(): RouteRecordRaw[] {
     const children: RouteRecordRaw[] = []
 
-    // 手动定义后台页面的 meta 信息
-    const metaInfo: Record<string, { label: string; icon: string; sortOrder?: number }> = {
-        articlemanage: { label: '文章管理', icon: 'Document', sortOrder: 1 },
-        tagmanage: { label: '标签管理', icon: 'Collection', sortOrder: 2 },
-        imgmanage: { label: '图片管理', icon: 'Picture', sortOrder: 3 },
-        usermanager: { label: '用户管理', icon: 'User', sortOrder: 4 },
-        oauthmanager: { label: '第三方登录', icon: 'Share', sortOrder: 5 },
-    }
-
     for (const [globPath, loader] of Object.entries(backsidePages)) {
         const name = extractName(globPath)
         const meta = metaInfo[name] || { label: name, icon: 'Document' }
         children.push({
-            path: name,          // 相对路径，例如 "articlemanage"
+            path: name,
             name,
             component: loader,
-            meta,
+            meta: { 
+                ...meta, 
+                title: getPageTitle(name) 
+            },
         })
     }
 
-    // 后台布局（带侧栏 + header 的父路由）
     const backsideRoute: RouteRecordRaw = {
         path: '/backside',
         name: 'backside',
         component: BacksidePage,
         redirect: '/backside/articlemanage',
-        meta: { requiresAuth: true },
+        meta: { 
+            requiresAuth: true,
+            title: '后台管理'
+        },
         children,
     }
 
@@ -90,26 +121,33 @@ function buildLoginRoute(): RouteRecordRaw[] {
             path: '/login',
             name: 'login',
             component: loader,
+            meta: { title: '登录' }
         })
     }
     return routes
 }
 
 const routes: RouteRecordRaw[] = [
-    ...buildFrontRoutes(),      // 前台公开页面
-    ...buildLoginRoute(),       // 登录页
-    ...buildBacksideRoutes(),   // 后台管理（需要鉴权）
+    ...buildFrontRoutes(),
+    ...buildLoginRoute(),
+    ...buildBacksideRoutes(),
     {
         path: '/testingpage',
         name: 'testingpage',
         component: TestingPage,
-        meta: { hidden: true },
+        meta: { 
+            hidden: true,
+            title: '测试页'
+        },
     },
     {
         path: '/oauth-callback',
         name: 'oauth-callback',
         component: OAuthCallback,
-        meta: { hidden: true },
+        meta: { 
+            hidden: true,
+            title: '第三方登录回调'
+        },
     },
 ]
 
@@ -121,12 +159,20 @@ const router = createRouter({
 router.beforeEach((to, _from, next) => {
     const tokenStore = useTokenStore();
 
+    // 更新页面标题
+    if (to.meta?.title) {
+        document.title = to.meta.title as string;
+    } else if (to.name) {
+        document.title = getPageTitle(to.name);
+    } else {
+        document.title = '个人博客';
+    }
+
+    // 鉴权逻辑
     if (to.matched.some(record => record.meta.requiresAuth)) {
         if (!tokenStore.token) {
-            // 未登录 → 跳转登录页
-            next({ path : '/login' });
+            next({ path: '/login' });
         } else if (!tokenStore.isAdmin) {
-            // 已登录但不是管理员 → 跳转首页并提示
             ElMessage.warning('暂无权限')
             next({ path: '/' });
         } else {
