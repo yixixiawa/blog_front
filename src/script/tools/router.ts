@@ -1,14 +1,14 @@
 import { createRouter, createWebHistory, type RouteRecordRaw } from "vue-router";
-import { useTokenStore } from "@/script/status/pinia";
+import { useTokenStore } from "@/script/status/pinia.ts";
 import { ElMessage } from "element-plus";
 import BacksidePage from "@/view/backside/backsidepage.vue";
 import OAuthCallback from "@/view/backside/oauthCallback.vue";
 import TestingPage from "@/view/components/testingpage.vue";
 
-const frontPages = import.meta.glob('@/view/*.vue') as Record<string, () => Promise<any>>
-const secondPages = import.meta.glob('@/view/second_router/*.vue') as Record<string, () => Promise<any>>
-const backsidePages = import.meta.glob('@/view/backside/**/*manage*.vue') as Record<string, () => Promise<any>>
-const loginPages = import.meta.glob('@/view/backside/login.vue') as Record<string, () => Promise<any>>
+const frontPages = import.meta.glob('../../view/*.vue') as Record<string, () => Promise<any>>
+const secondPages = import.meta.glob('../../view/second_router/*.vue') as Record<string, () => Promise<any>>
+const backsidePages = import.meta.glob('../../view/backside/**/*manage*.vue') as Record<string, () => Promise<any>>
+const loginPages = import.meta.glob('../../view/backside/login.vue') as Record<string, () => Promise<any>>
 
 function extractName(globPath: string): string {
     const fileName = globPath.split('/').pop() || ''
